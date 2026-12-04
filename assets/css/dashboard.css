@@ -1,0 +1,138 @@
+/* ============================================
+   STOCKFLOW - DASHBOARD ANALYTICS STYLES
+   STEP 12: DASHBOARD & BUSINESS ANALYTICS
+============================================ */
+
+.dashboard-view .stat-value {
+    overflow-wrap: anywhere;
+}
+
+
+/* --------------------------------------------
+   TABLE RESPONSIVENESS
+-------------------------------------------- */
+
+.dashboard-view .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dashboard-view .data-table {
+    min-width: 520px;
+}
+
+
+/* --------------------------------------------
+   DASHBOARD EMPTY STATES
+-------------------------------------------- */
+
+.dashboard-view .empty-state.is-visible {
+    display: block;
+    padding: 22px 16px;
+    color: var(--color-text-muted);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+
+/* --------------------------------------------
+   TOP-SELLING PRODUCTS
+-------------------------------------------- */
+
+.dashboard-view .top-products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 22px;
+}
+
+.top-product-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.top-product-rank {
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.top-product-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.top-product-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.top-product-heading strong {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.top-product-heading span {
+    flex: 0 0 auto;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+}
+
+
+/* --------------------------------------------
+   SALES BAR VISUALIZATION
+-------------------------------------------- */
+
+.top-product-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    background: var(--color-background);
+    border-radius: var(--radius-full);
+}
+
+.top-product-bar {
+    display: block;
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: inherit;
+    transition: width 250ms ease;
+}
+
+
+/* --------------------------------------------
+   MOBILE
+-------------------------------------------- */
+
+@media (max-width: 560px) {
+    .dashboard-view .data-table {
+        min-width: 480px;
+    }
+
+    .dashboard-view .top-products-list {
+        padding: 16px;
+    }
+
+    .top-product-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+}

@@ -1,6 +1,11 @@
 import { initializeStorage } from "./services/storage.js";
 
 import {
+  initializeDashboardModule,
+  refreshDashboardPage
+} from "./modules/dashboard.js";
+
+import {
   initializeProductsModule,
   refreshProductsPage
 } from "./modules/products.js";
@@ -20,6 +25,11 @@ import {
   refreshActivityPage
 } from "./modules/activity.js";
 
+
+/* --------------------------------------------
+   1. DOM ELEMENTS
+-------------------------------------------- */
+
 const app = document.getElementById("app");
 const sidebar = document.getElementById("sidebar");
 const sidebarToggle = document.getElementById("sidebar-toggle");
@@ -29,61 +39,86 @@ const pageDescription = document.getElementById("page-description");
 const navigationLinks = document.querySelectorAll("[data-navigation]");
 const pageViews = document.querySelectorAll("[data-view]");
 
+
+/* --------------------------------------------
+   2. PAGE CONFIGURATION
+-------------------------------------------- */
+
 const pages = {
   dashboard: {
     title: "Dashboard",
     description: "Overview of your inventory and business performance."
   },
+
   products: {
     title: "Products",
     description: "Manage your product catalog."
   },
+
   inventory: {
     title: "Inventory",
     description: "Monitor stock levels and manage stock adjustments."
   },
+
   orders: {
     title: "Orders",
     description: "Manage customer orders and order statuses."
   },
+
   activity: {
     title: "Activity Log",
     description: "Review recent system activities."
   }
 };
 
+
+/* --------------------------------------------
+   3. RESPONSIVE SIDEBAR
+-------------------------------------------- */
+
 const mobileQuery = window.matchMedia("(max-width: 1024px)");
 
 let sidebarBackdrop = document.querySelector(".sidebar-backdrop");
+
 
 function createSidebarBackdrop() {
   if (sidebarBackdrop) return;
 
   sidebarBackdrop = document.createElement("div");
+
   sidebarBackdrop.className = "sidebar-backdrop";
+
   sidebarBackdrop.setAttribute("aria-hidden", "true");
 
   document.body.appendChild(sidebarBackdrop);
+
   sidebarBackdrop.addEventListener("click", closeSidebar);
 }
+
 
 function openSidebar() {
   if (!sidebar || !mobileQuery.matches) return;
 
   sidebar.classList.add("is-open");
+
   sidebarBackdrop?.classList.add("is-visible");
+
   document.body.classList.add("sidebar-open");
 }
+
 
 function closeSidebar() {
   if (!sidebar) return;
 
   if (mobileQuery.matches) {
     sidebar.classList.remove("is-open");
+
     sidebarBackdrop?.classList.remove("is-visible");
+
     document.body.classList.remove("sidebar-open");
   }
 }
+
 
 function toggleSidebar() {
   if (!sidebar) return;
@@ -94,21 +129,49 @@ function toggleSidebar() {
     } else {
       openSidebar();
     }
+
     return;
   }
 
   app?.classList.toggle("sidebar-collapsed");
 }
 
+
+/* --------------------------------------------
+   4. REFRESH PAGE MODULES
+-------------------------------------------- */
+
 function refreshPageModule(page) {
-  if (page === "products") refreshProductsPage();
-  if (page === "inventory") refreshInventoryPage();
-  if (page === "orders") refreshOrdersPage();
-  if (page === "activity") refreshActivityPage();
+  if (page === "dashboard") {
+    refreshDashboardPage();
+  }
+
+  if (page === "products") {
+    refreshProductsPage();
+  }
+
+  if (page === "inventory") {
+    refreshInventoryPage();
+  }
+
+  if (page === "orders") {
+    refreshOrdersPage();
+  }
+
+  if (page === "activity") {
+    refreshActivityPage();
+  }
 }
 
+
+/* --------------------------------------------
+   5. NAVIGATE BETWEEN PAGES
+-------------------------------------------- */
+
 function navigateToPage(page) {
-  if (!pages[page]) page = "dashboard";
+  if (!pages[page]) {
+    page = "dashboard";
+  }
 
   navigationLinks.forEach((link) => {
     const isActive = link.dataset.navigation === page;
@@ -124,26 +187,42 @@ function navigateToPage(page) {
 
   pageViews.forEach((view) => {
     const isActive = view.dataset.view === page;
+
     view.hidden = !isActive;
+
     view.classList.toggle("active", isActive);
   });
 
-  if (pageTitle) pageTitle.textContent = pages[page].title;
+  if (pageTitle) {
+    pageTitle.textContent = pages[page].title;
+  }
+
   if (pageDescription) {
     pageDescription.textContent = pages[page].description;
   }
 
   refreshPageModule(page);
+
   closeSidebar();
 }
 
+
+/* --------------------------------------------
+   6. HASH NAVIGATION
+-------------------------------------------- */
+
 function getPageFromHash() {
-  const page = window.location.hash.replace("#", "").trim();
+  const page = window.location.hash
+    .replace("#", "")
+    .trim();
+
   return pages[page] ? page : "dashboard";
 }
 
+
 function handleNavigationClick(event) {
   const link = event.target.closest("[data-navigation]");
+
   if (!link) return;
 
   event.preventDefault();
@@ -152,13 +231,20 @@ function handleNavigationClick(event) {
 
   if (page && pages[page]) {
     window.location.hash = page;
+
     navigateToPage(page);
   }
 }
 
+
 function handleHashChange() {
   navigateToPage(getPageFromHash());
 }
+
+
+/* --------------------------------------------
+   7. KEYBOARD AND VIEWPORT HANDLERS
+-------------------------------------------- */
 
 function handleKeyboard(event) {
   if (event.key === "Escape") {
@@ -166,15 +252,23 @@ function handleKeyboard(event) {
   }
 }
 
+
 function handleViewportChange() {
   closeSidebar();
 
   if (!mobileQuery.matches) {
     sidebar?.classList.remove("is-open");
+
     sidebarBackdrop?.classList.remove("is-visible");
+
     document.body.classList.remove("sidebar-open");
   }
 }
+
+
+/* --------------------------------------------
+   8. VERIFY REQUIRED HTML ELEMENTS
+-------------------------------------------- */
 
 function verifyRequiredElements() {
   const requiredIds = [
@@ -183,6 +277,20 @@ function verifyRequiredElements() {
     "sidebar-toggle",
     "page-title",
     "page-description",
+
+    // Dashboard
+    "total-products",
+    "total-orders",
+    "total-revenue",
+    "low-stock-products",
+    "dashboard-low-stock-list",
+    "low-stock-empty-state",
+    "dashboard-recent-orders",
+    "recent-orders-empty-state",
+    "dashboard-top-products",
+    "top-products-empty-state",
+
+    // Other modules
     "products-content",
     "inventory-content",
     "orders-content",
@@ -199,23 +307,46 @@ function verifyRequiredElements() {
       "StockFlow is missing required HTML elements:",
       missing
     );
+
     return false;
   }
 
   return true;
 }
 
+
+/* --------------------------------------------
+   9. INITIALIZE NAVIGATION
+-------------------------------------------- */
+
 function initializeNavigation() {
   createSidebarBackdrop();
 
-  sidebarToggle?.addEventListener("click", toggleSidebar);
+  sidebarToggle?.addEventListener(
+    "click",
+    toggleSidebar
+  );
 
-  document.addEventListener("click", handleNavigationClick);
-  document.addEventListener("keydown", handleKeyboard);
-  window.addEventListener("hashchange", handleHashChange);
+  document.addEventListener(
+    "click",
+    handleNavigationClick
+  );
+
+  document.addEventListener(
+    "keydown",
+    handleKeyboard
+  );
+
+  window.addEventListener(
+    "hashchange",
+    handleHashChange
+  );
 
   if (typeof mobileQuery.addEventListener === "function") {
-    mobileQuery.addEventListener("change", handleViewportChange);
+    mobileQuery.addEventListener(
+      "change",
+      handleViewportChange
+    );
   } else {
     mobileQuery.addListener(handleViewportChange);
   }
@@ -223,12 +354,21 @@ function initializeNavigation() {
   navigateToPage(getPageFromHash());
 }
 
+
+/* --------------------------------------------
+   10. INITIALIZE APPLICATION
+-------------------------------------------- */
+
 function initializeApplication() {
   if (!verifyRequiredElements()) return;
 
   try {
     initializeStorage();
 
+    // STEP 12: Dashboard
+    initializeDashboardModule();
+
+    // Existing modules
     initializeProductsModule();
     initializeInventoryModule();
     initializeOrdersModule();
@@ -236,10 +376,21 @@ function initializeApplication() {
 
     initializeNavigation();
 
-    console.info("StockFlow application initialized.");
+    console.info(
+      "StockFlow application initialized successfully."
+    );
+
   } catch (error) {
-    console.error("StockFlow initialization failed:", error);
+    console.error(
+      "StockFlow initialization failed:",
+      error
+    );
   }
 }
+
+
+/* --------------------------------------------
+   11. APPLICATION START
+-------------------------------------------- */
 
 initializeApplication();

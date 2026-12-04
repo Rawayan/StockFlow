@@ -1,5 +1,6 @@
 import { seedData } from "../data/seed-data.js";
 
+
 /* --------------------------------------------
    1. LOCALSTORAGE KEYS
 -------------------------------------------- */
@@ -36,6 +37,7 @@ function isStorageAvailable() {
         localStorage.removeItem(testKey);
 
         return true;
+
     } catch (error) {
         console.error(
             "StockFlow: LocalStorage is unavailable.",
@@ -62,11 +64,15 @@ function cloneData(data) {
 
 export function getCollection(key) {
     if (!Object.values(STORAGE_KEYS).includes(key)) {
-        throw new Error(`StockFlow: Unknown storage key "${key}".`);
+        throw new Error(
+            `StockFlow: Unknown storage key "${key}".`
+        );
     }
 
     if (!isStorageAvailable()) {
-        throw new Error("StockFlow: LocalStorage is unavailable.");
+        throw new Error(
+            "StockFlow: LocalStorage is unavailable."
+        );
     }
 
     const savedData = localStorage.getItem(key);
@@ -85,6 +91,7 @@ export function getCollection(key) {
         }
 
         return parsedData;
+
     } catch (error) {
         console.error(
             `StockFlow: Could not read "${key}".`,
@@ -104,7 +111,9 @@ export function getCollection(key) {
 
 export function saveCollection(key, data) {
     if (!Object.values(STORAGE_KEYS).includes(key)) {
-        throw new Error(`StockFlow: Unknown storage key "${key}".`);
+        throw new Error(
+            `StockFlow: Unknown storage key "${key}".`
+        );
     }
 
     if (!Array.isArray(data)) {
@@ -114,13 +123,32 @@ export function saveCollection(key, data) {
     }
 
     if (!isStorageAvailable()) {
-        throw new Error("StockFlow: LocalStorage is unavailable.");
+        throw new Error(
+            "StockFlow: LocalStorage is unavailable."
+        );
     }
 
     try {
-        localStorage.setItem(key, JSON.stringify(data));
+        localStorage.setItem(
+            key,
+            JSON.stringify(data)
+        );
+
+        // Notify application modules after every successful save.
+        // This keeps dashboard analytics synchronized.
+        if (
+            typeof window !== "undefined" &&
+            typeof CustomEvent !== "undefined"
+        ) {
+            window.dispatchEvent(
+                new CustomEvent("stockflow:data-changed", {
+                    detail: { key }
+                })
+            );
+        }
 
         return true;
+
     } catch (error) {
         console.error(
             `StockFlow: Failed to save "${key}".`,
@@ -155,7 +183,7 @@ export function initializeStorage() {
     Object.entries(initialCollections).forEach(([key, initialData]) => {
         const existingData = localStorage.getItem(key);
 
-        // First visit: insert the initial seed data.
+        // First visit: insert initial seed data.
         if (existingData === null) {
             saveCollection(key, initialData);
 
@@ -166,24 +194,27 @@ export function initializeStorage() {
             return;
         }
 
-        // Existing visit: validate the saved collection.
+        // Existing visit: validate saved collection.
         try {
             const parsedData = JSON.parse(existingData);
 
             if (!Array.isArray(parsedData)) {
-                throw new Error("Stored collection is not an array.");
+                throw new Error(
+                    "Stored collection is not an array."
+                );
             }
 
             console.log(
                 `StockFlow: Existing data preserved for ${key}.`
             );
+
         } catch (error) {
             console.error(
                 `StockFlow: Invalid data found in ${key}.`,
                 error
             );
 
-            // Recover the invalid collection with its seed data.
+            // Recover invalid collection using seed data.
             saveCollection(key, initialData);
 
             console.warn(
@@ -192,7 +223,9 @@ export function initializeStorage() {
         }
     });
 
-    console.log("StockFlow: LocalStorage initialized successfully.");
+    console.log(
+        "StockFlow: LocalStorage initialized successfully."
+    );
 
     return getAllData();
 }
@@ -231,12 +264,24 @@ export function getAllData() {
 
 export function clearAllData() {
     if (!isStorageAvailable()) {
-        throw new Error("StockFlow: LocalStorage is unavailable.");
+        throw new Error(
+            "StockFlow: LocalStorage is unavailable."
+        );
     }
 
     Object.values(STORAGE_KEYS).forEach((key) => {
         localStorage.removeItem(key);
     });
+
+    // Notify modules that application data was cleared.
+    if (
+        typeof window !== "undefined" &&
+        typeof CustomEvent !== "undefined"
+    ) {
+        window.dispatchEvent(
+            new CustomEvent("stockflow:data-changed")
+        );
+    }
 
     console.warn(
         "StockFlow: All application data has been cleared."
@@ -257,7 +302,9 @@ export function clearAllData() {
 
 export function resetStorage() {
     if (!isStorageAvailable()) {
-        throw new Error("StockFlow: LocalStorage is unavailable.");
+        throw new Error(
+            "StockFlow: LocalStorage is unavailable."
+        );
     }
 
     clearAllData();
