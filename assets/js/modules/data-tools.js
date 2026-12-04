@@ -1,4 +1,3 @@
-
 /* ============================================
    STOCKFLOW - DATA IMPORT & EXPORT
    CSV PRODUCT IMPORT AND BUSINESS REPORTS
@@ -588,7 +587,12 @@ function exportOrdersCSV() {
         customerEmail: order.customer?.email ?? "",
 
         items: (order.items ?? []).map((item) => {
-            return `${item.name} (${item.sku}) x ${item.quantity}`;
+            const productName =
+                item.productName ||
+                item.name ||
+                "Unknown product";
+
+            return `${productName} (${item.sku ?? "No SKU"}) x ${item.quantity}`;
         }).join("; "),
 
         totalAmount: Number(

@@ -43,9 +43,25 @@ function persistCollections({ products, orders, movements }) {
 }
 
 export function getAllOrders() {
-  return getCollection(STORAGE_KEYS.ORDERS).sort(
-    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-  );
+  return getCollection(STORAGE_KEYS.ORDERS)
+    .map((order) => ({
+      ...order,
+      // Older seed orders store the snapshot name as `name`,
+      // while newly created orders use `productName`.
+      // Normalize both shapes for a consistent UI data contract.
+      items: Array.isArray(order.items)
+        ? order.items.map((item) => ({
+            ...item,
+            productName:
+              item.productName ||
+              item.name ||
+              "Unknown product"
+          }))
+        : []
+    }))
+    .sort(
+      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
 }
 
 export function getOrderById(orderId) {
