@@ -54,9 +54,7 @@
 <body>
     <div id="app" class="app-shell">
 
-        <!-- =========================================
-             SIDEBAR
-        ========================================== -->
+        <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
 
             <div class="sidebar-brand">
@@ -74,7 +72,6 @@
                 class="sidebar-navigation"
                 aria-label="Main navigation"
             >
-
                 <p class="navigation-heading">MAIN MENU</p>
 
                 <ul class="navigation-list">
@@ -146,9 +143,7 @@
         </aside>
 
 
-        <!-- =========================================
-             MAIN APPLICATION AREA
-        ========================================== -->
+        <!-- MAIN APPLICATION AREA -->
         <div class="main-wrapper">
 
             <!-- TOPBAR -->
@@ -225,14 +220,10 @@
             </header>
 
 
-            <!-- =====================================
-                 PAGE CONTENT
-            ====================================== -->
+            <!-- PAGE CONTENT -->
             <main class="main-content" id="main-content">
 
-                <!-- =================================
-                     DASHBOARD VIEW
-                ================================== -->
+                <!-- DASHBOARD VIEW -->
                 <section
                     class="page-view dashboard-view"
                     id="dashboard-view"
@@ -260,7 +251,6 @@
                     >
 
                         <article class="stat-card">
-
                             <div class="stat-card-header">
                                 <h3>Total Products</h3>
                                 <span aria-hidden="true">□</span>
@@ -277,12 +267,10 @@
                             <p class="stat-description">
                                 Products in your catalog
                             </p>
-
                         </article>
 
 
                         <article class="stat-card">
-
                             <div class="stat-card-header">
                                 <h3>Total Orders</h3>
                                 <span aria-hidden="true">▣</span>
@@ -299,12 +287,10 @@
                             <p class="stat-description">
                                 Orders recorded
                             </p>
-
                         </article>
 
 
                         <article class="stat-card">
-
                             <div class="stat-card-header">
                                 <h3>Total Revenue</h3>
                                 <span aria-hidden="true">$</span>
@@ -321,12 +307,10 @@
                             <p class="stat-description">
                                 Revenue from completed orders
                             </p>
-
                         </article>
 
 
                         <article class="stat-card">
-
                             <div class="stat-card-header">
                                 <h3>Low-stock Products</h3>
                                 <span aria-hidden="true">!</span>
@@ -343,7 +327,6 @@
                             <p class="stat-description">
                                 Products requiring attention
                             </p>
-
                         </article>
 
                     </section>
@@ -359,7 +342,6 @@
                         >
 
                             <div class="panel-header">
-
                                 <div>
                                     <h2 id="low-stock-title">
                                         Low-stock Products
@@ -373,13 +355,10 @@
                                 <a href="#inventory" class="panel-link">
                                     View inventory
                                 </a>
-
                             </div>
 
                             <div class="table-container">
-
                                 <table class="data-table">
-
                                     <thead>
                                         <tr>
                                             <th scope="col">Product</th>
@@ -390,11 +369,9 @@
                                     </thead>
 
                                     <tbody id="dashboard-low-stock-list">
-                                        <!-- Dynamic low-stock rows will be rendered here. -->
+                                        <!-- Dynamic low-stock rows -->
                                     </tbody>
-
                                 </table>
-
                             </div>
 
                             <p
@@ -414,7 +391,6 @@
                         >
 
                             <div class="panel-header">
-
                                 <div>
                                     <h2 id="recent-orders-title">
                                         Recent Orders
@@ -428,13 +404,10 @@
                                 <a href="#orders" class="panel-link">
                                     View all orders
                                 </a>
-
                             </div>
 
                             <div class="table-container">
-
                                 <table class="data-table">
-
                                     <thead>
                                         <tr>
                                             <th scope="col">Order ID</th>
@@ -446,11 +419,9 @@
                                     </thead>
 
                                     <tbody id="dashboard-recent-orders">
-                                        <!-- Dynamic recent orders will be rendered here. -->
+                                        <!-- Dynamic recent orders -->
                                     </tbody>
-
                                 </table>
-
                             </div>
 
                             <p
@@ -470,7 +441,6 @@
                         >
 
                             <div class="panel-header">
-
                                 <div>
                                     <h2 id="top-products-title">
                                         Top-selling Products
@@ -480,14 +450,13 @@
                                         Products ranked by units sold.
                                     </p>
                                 </div>
-
                             </div>
 
                             <div
                                 class="top-products-list"
                                 id="dashboard-top-products"
                             >
-                                <!-- Dynamic top-selling products will be rendered here. -->
+                                <!-- Dynamic top-selling products -->
                             </div>
 
                             <p
@@ -504,9 +473,7 @@
                 </section>
 
 
-                <!-- =================================
-                     PRODUCTS VIEW
-                ================================== -->
+                <!-- PRODUCTS VIEW -->
                 <section
                     class="page-view products-view"
                     id="products-view"
@@ -516,7 +483,6 @@
                 >
 
                     <div class="section-header">
-
                         <div>
                             <h2 id="products-section-title">
                                 Product Management
@@ -528,29 +494,24 @@
                         </div>
 
                         <div class="section-actions">
-
                             <button
                                 type="button"
-                                id="add-product-button"
+                                id="header-add-product-button"
                                 class="primary-button"
                             >
                                 Add Product
                             </button>
-
                         </div>
-
                     </div>
 
                     <div class="content-panel" id="products-content">
-                        <!-- Product search, filters, sorting, and table are rendered here. -->
+                        <!-- Product search, filters, sorting, and table -->
                     </div>
 
                 </section>
 
 
-                <!-- =================================
-                     INVENTORY VIEW
-                ================================== -->
+                <!-- INVENTORY VIEW -->
                 <section
                     class="page-view inventory-view"
                     id="inventory-view"
@@ -560,7 +521,6 @@
                 >
 
                     <div class="section-header">
-
                         <div>
                             <h2 id="inventory-section-title">
                                 Inventory Management
@@ -570,19 +530,16 @@
                                 Monitor stock levels and manage inventory movements.
                             </p>
                         </div>
-
                     </div>
 
                     <div class="content-panel" id="inventory-content">
-                        <!-- Inventory table, stock adjustments, and history are rendered here. -->
+                        <!-- Inventory table, stock adjustments, and history -->
                     </div>
 
                 </section>
 
 
-                <!-- =================================
-                     ORDERS VIEW
-                ================================== -->
+                <!-- ORDERS VIEW -->
                 <section
                     class="page-view orders-view"
                     id="orders-view"
@@ -592,7 +549,6 @@
                 >
 
                     <div class="section-header">
-
                         <div>
                             <h2 id="orders-section-title">
                                 Order Management
@@ -604,7 +560,6 @@
                         </div>
 
                         <div class="section-actions">
-
                             <button
                                 type="button"
                                 id="create-order-button"
@@ -612,21 +567,17 @@
                             >
                                 Create Order
                             </button>
-
                         </div>
-
                     </div>
 
                     <div class="content-panel" id="orders-content">
-                        <!-- Order search, filters, and order table are rendered here. -->
+                        <!-- Order search, filters, and order table -->
                     </div>
 
                 </section>
 
 
-                <!-- =================================
-                     ACTIVITY LOG VIEW
-                ================================== -->
+                <!-- ACTIVITY LOG VIEW -->
                 <section
                     class="page-view activity-view"
                     id="activity-view"
@@ -636,7 +587,6 @@
                 >
 
                     <div class="section-header">
-
                         <div>
                             <h2 id="activity-section-title">
                                 Activity Log
@@ -646,11 +596,10 @@
                                 Track important actions and changes in StockFlow.
                             </p>
                         </div>
-
                     </div>
 
                     <div class="content-panel" id="activity-content">
-                        <!-- Activity history will be rendered here. -->
+                        <!-- Activity history -->
                     </div>
 
                 </section>
@@ -660,9 +609,7 @@
         </div>
 
 
-        <!-- =========================================
-             GLOBAL MODAL CONTAINER
-        ========================================== -->
+        <!-- GLOBAL MODAL CONTAINER -->
         <div
             id="modal-container"
             class="modal-container"
@@ -672,9 +619,7 @@
         </div>
 
 
-        <!-- =========================================
-             GLOBAL NOTIFICATION CONTAINER
-        ========================================== -->
+        <!-- GLOBAL NOTIFICATION CONTAINER -->
         <div
             id="notification-container"
             class="notification-container"
@@ -682,15 +627,13 @@
             aria-live="polite"
             aria-atomic="true"
         >
-            <!-- Success and error notifications will be inserted here. -->
+            <!-- Success and error notifications -->
         </div>
 
     </div>
 
 
-    <!-- =========================================
-         ADDITIONAL APPLICATION MODULES
-    ========================================== -->
+    <!-- ADDITIONAL APPLICATION MODULES -->
 
     <!-- CSV product import and business report export -->
     <script

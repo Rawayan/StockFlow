@@ -33,6 +33,10 @@ import {
 const productsContainer = document.getElementById("products-content");
 const modalContainer = document.getElementById("modal-container");
 
+const headerAddProductButton = document.getElementById(
+    "header-add-product-button"
+);
+
 
 /* --------------------------------------------
    2. MODULE STATE
@@ -220,7 +224,7 @@ function renderProductsPage() {
 
                 <button
                     type="button"
-                    id="add-product-button"
+                    id="products-toolbar-add-product-button"
                     class="btn btn-primary"
                 >
                     <span aria-hidden="true">+</span>
@@ -700,6 +704,10 @@ function openProductModal(productId = null) {
     `;
 
 
+    // Make the modal visible.
+    modalContainer.classList.add("is-open");
+
+
     // Store the product ID for edit operations.
     if (isEditing) {
         modalContainer
@@ -719,6 +727,7 @@ function openProductModal(productId = null) {
 -------------------------------------------- */
 
 function closeProductModal() {
+    modalContainer.classList.remove("is-open");
     modalContainer.innerHTML = "";
 }
 
@@ -768,6 +777,7 @@ function getProductFormData(form) {
 }
 
 
+
 /* --------------------------------------------
    13. HANDLE PRODUCT FORM SUBMISSION
 -------------------------------------------- */
@@ -775,13 +785,22 @@ function getProductFormData(form) {
 function handleProductFormSubmit(event) {
     event.preventDefault();
 
-    const form = event.currentTarget;
+    // Get the actual form element.
+    const form = event.target;
+
+    if (!(form instanceof HTMLFormElement)) {
+        console.error(
+            "StockFlow: Product form was not found during submission."
+        );
+
+        return;
+    }
+
     const productId = form.dataset.productId || null;
 
     const productData = getProductFormData(form);
 
     try {
-        // Validate before sending data to the service.
         const validation = validateProduct(productData, {
             existingProducts: getAllProducts(),
             excludeProductId: productId
@@ -792,12 +811,9 @@ function handleProductFormSubmit(event) {
             return;
         }
 
-
-        // Create or update the product.
         const result = productId
             ? updateProduct(productId, productData)
             : addProduct(productData);
-
 
         if (!result.success) {
             displayFormErrors(
@@ -806,7 +822,6 @@ function handleProductFormSubmit(event) {
 
             return;
         }
-
 
         closeProductModal();
 
@@ -820,12 +835,18 @@ function handleProductFormSubmit(event) {
         );
 
     } catch (error) {
+        console.error(
+            "StockFlow product submission failed:",
+            error
+        );
+
         handleError(
             error,
             "Unable to save the product."
         );
     }
 }
+
 
 
 /* --------------------------------------------
@@ -964,7 +985,19 @@ function clearProductFilters() {
 
 function initializeProductEvents() {
 
-    // Product page buttons.
+    /*
+     * Header Add Product button.
+     * This button is outside #products-content.
+     */
+    headerAddProductButton?.addEventListener("click", () => {
+        openProductModal();
+    });
+
+
+    /*
+     * Product page buttons.
+     * Event delegation handles dynamically rendered buttons.
+     */
     productsContainer.addEventListener("click", (event) => {
 
         const actionButton = event.target.closest("[data-action]");
@@ -986,7 +1019,7 @@ function initializeProductEvents() {
 
 
         if (
-            event.target.closest("#add-product-button") ||
+            event.target.closest("#products-toolbar-add-product-button") ||
             event.target.closest("#empty-add-product-button")
         ) {
             openProductModal();
