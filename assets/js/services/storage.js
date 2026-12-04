@@ -1,8 +1,3 @@
-/* ============================================
-   STOCKFLOW - LOCALSTORAGE SERVICE
-   STEP 06: DATA PERSISTENCE
-============================================ */
-
 import { seedData } from "../data/seed-data.js";
 
 /* --------------------------------------------
