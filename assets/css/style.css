@@ -1,0 +1,29 @@
+/* ========================================
+   STOCKFLOW
+   Initial Stylesheet
+======================================== */
+
+/* Basic browser defaults */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Document setup */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* Application root */
+
+#app {
+    min-height: 100vh;
+}
