@@ -1,111 +1,144 @@
 
 /* ============================================
-   STOCKFLOW - APPLICATION ENTRY POINT
-   STEP 05: RESPONSIVE LAYOUT & NAVIGATION
-   STEP 06: LOCALSTORAGE & DATA PERSISTENCE
+   STOCKFLOW - MAIN APPLICATION
+   STEP 08: PRODUCT MANAGEMENT INTEGRATION
+
+   Includes:
+   - STEP 05: Navigation and responsive sidebar
+   - STEP 06: LocalStorage initialization
+   - STEP 08: Product Management initialization
 ============================================ */
 
 import { initializeStorage } from "./services/storage.js";
 
+import {
+    initializeProductsModule,
+    refreshProductsPage
+} from "./modules/products.js";
+
+import {
+    initializeProductsModule
+} from "./modules/products.js";
+
 
 /* --------------------------------------------
-   1. APPLICATION ELEMENTS
+   1. DOM ELEMENT REFERENCES
 -------------------------------------------- */
 
 const app = document.getElementById("app");
+
 const sidebar = document.getElementById("sidebar");
+
 const sidebarToggle = document.getElementById("sidebar-toggle");
+
 const pageTitle = document.getElementById("page-title");
+
 const pageDescription = document.getElementById("page-description");
 
-const navigationLinks = document.querySelectorAll("[data-navigation]");
-const pageViews = document.querySelectorAll("[data-view]");
+const navigationLinks = document.querySelectorAll(
+    "[data-navigation]"
+);
+
+const pageViews = document.querySelectorAll(
+    "[data-view]"
+);
 
 
 /* --------------------------------------------
-   2. PAGE CONFIGURATION
+   2. APPLICATION PAGE CONFIGURATION
 -------------------------------------------- */
 
 const pages = {
     dashboard: {
         title: "Dashboard",
-        description:
-            "Overview of your inventory and business performance."
+        description: "Overview of your inventory and business performance."
     },
 
     products: {
         title: "Products",
-        description:
-            "Add, edit, search, and manage your products."
+        description: "Manage your products, prices, categories, and stock."
     },
 
     inventory: {
         title: "Inventory",
-        description:
-            "Monitor stock levels and manage inventory movements."
+        description: "Monitor stock levels and manage inventory adjustments."
     },
 
     orders: {
         title: "Orders",
-        description:
-            "Create orders and manage customer purchases."
+        description: "Manage customer orders and order statuses."
     },
 
     activity: {
         title: "Activity Log",
-        description:
-            "Track important actions and changes in StockFlow."
+        description: "Review recent actions and changes in your system."
     }
 };
 
 
 /* --------------------------------------------
-   3. RESPONSIVE BREAKPOINT
+   3. RESPONSIVE CONFIGURATION
 -------------------------------------------- */
 
-const mobileBreakpoint = window.matchMedia("(max-width: 1024px)");
+const mobileBreakpoint = window.matchMedia(
+    "(max-width: 1024px)"
+);
+
+let sidebarBackdrop = null;
 
 
 /* --------------------------------------------
-   4. SIDEBAR BACKDROP
--------------------------------------------- */
-
-let sidebarBackdrop = document.getElementById("sidebar-backdrop");
-
-if (app && !sidebarBackdrop) {
-    sidebarBackdrop = document.createElement("button");
-
-    sidebarBackdrop.type = "button";
-    sidebarBackdrop.id = "sidebar-backdrop";
-    sidebarBackdrop.className = "sidebar-backdrop";
-    sidebarBackdrop.setAttribute("aria-label", "Close navigation menu");
-    sidebarBackdrop.setAttribute("tabindex", "-1");
-
-    app.appendChild(sidebarBackdrop);
-}
-
-
-/* --------------------------------------------
-   5. VALIDATE APPLICATION ELEMENTS
+   4. VALIDATE APPLICATION STRUCTURE
 -------------------------------------------- */
 
 function validateApplication() {
-    const requiredElements = {
-        app,
-        sidebar,
-        sidebarToggle,
-        pageTitle,
-        pageDescription
-    };
+    const requiredElements = [
+        {
+            name: "#app",
+            element: app
+        },
+        {
+            name: "#sidebar",
+            element: sidebar
+        },
+        {
+            name: "#sidebar-toggle",
+            element: sidebarToggle
+        },
+        {
+            name: "#page-title",
+            element: pageTitle
+        },
+        {
+            name: "#page-description",
+            element: pageDescription
+        }
+    ];
 
-    const missingElements = Object.entries(requiredElements)
-        .filter(([, element]) => !element)
-        .map(([name]) => name);
+    const missingElements = requiredElements
+        .filter((item) => !item.element)
+        .map((item) => item.name);
 
     if (missingElements.length > 0) {
         console.error(
             "StockFlow initialization failed. Missing elements:",
-            missingElements.join(", ")
+            missingElements
+        );
+
+        return false;
+    }
+
+    if (navigationLinks.length === 0) {
+        console.error(
+            "StockFlow initialization failed. No navigation links found."
+        );
+
+        return false;
+    }
+
+    if (pageViews.length === 0) {
+        console.error(
+            "StockFlow initialization failed. No page views found."
         );
 
         return false;
@@ -116,14 +149,47 @@ function validateApplication() {
 
 
 /* --------------------------------------------
-   6. DETERMINE CURRENT PAGE
+   5. LOCALSTORAGE INITIALIZATION
+-------------------------------------------- */
+
+function initializeApplicationData() {
+    try {
+        initializeStorage();
+
+        console.log(
+            "StockFlow: LocalStorage initialized successfully."
+        );
+
+        return true;
+
+    } catch (error) {
+        console.error(
+            "StockFlow: Failed to initialize LocalStorage.",
+            error
+        );
+
+        alert(
+            "StockFlow could not initialize its local data. " +
+            "Please check browser storage permissions and reload the page."
+        );
+
+        return false;
+    }
+}
+
+
+/* --------------------------------------------
+   6. GET CURRENT PAGE FROM URL HASH
 -------------------------------------------- */
 
 function getCurrentPage() {
-    const hash = window.location.hash.replace("#", "").trim();
+    const pageFromHash = window.location.hash
+        .replace("#", "")
+        .trim()
+        .toLowerCase();
 
-    if (hash && Object.prototype.hasOwnProperty.call(pages, hash)) {
-        return hash;
+    if (pages[pageFromHash]) {
+        return pageFromHash;
     }
 
     return "dashboard";
@@ -131,112 +197,153 @@ function getCurrentPage() {
 
 
 /* --------------------------------------------
-   7. UPDATE PAGE CONTENT
+   7. UPDATE NAVIGATION UI
 -------------------------------------------- */
 
-function navigateToPage(pageName) {
-    if (!Object.prototype.hasOwnProperty.call(pages, pageName)) {
-        console.warn(`StockFlow: Unknown page "${pageName}".`);
-        return;
-    }
+function updateNavigation(page) {
 
-    const page = pages[pageName];
-
-    // Update page title.
-    pageTitle.textContent = page.title;
-
-    // Update page description.
-    pageDescription.textContent = page.description;
-
-    // Show selected view and hide the others.
-    pageViews.forEach((view) => {
-        const isActive = view.dataset.view === pageName;
-
-        view.hidden = !isActive;
-        view.classList.toggle("is-active", isActive);
-    });
-
-    // Update active navigation link.
+    // Update active navigation links.
     navigationLinks.forEach((link) => {
-        const isActive = link.dataset.navigation === pageName;
+        const isActive =
+            link.dataset.navigation === page;
 
-        link.classList.toggle("active", isActive);
+        link.classList.toggle(
+            "active",
+            isActive
+        );
 
         if (isActive) {
-            link.setAttribute("aria-current", "page");
+            link.setAttribute(
+                "aria-current",
+                "page"
+            );
         } else {
             link.removeAttribute("aria-current");
         }
     });
 
-    // Close mobile sidebar after navigation.
+
+    // Show the selected page and hide the others.
+    pageViews.forEach((view) => {
+        const isActive =
+            view.dataset.view === page;
+
+        view.classList.toggle(
+            "is-active",
+            isActive
+        );
+
+        view.hidden = !isActive;
+    });
+
+
+    // Update the topbar title and description.
+    pageTitle.textContent = pages[page].title;
+
+    pageDescription.textContent =
+        pages[page].description;
+}
+
+
+/* --------------------------------------------
+   8. NAVIGATE BETWEEN PAGES
+-------------------------------------------- */
+
+function navigateToPage(page, options = {}) {
+    const {
+        updateHash = true
+    } = options;
+
+    if (!pages[page]) {
+        console.warn(
+            `StockFlow: Unknown page "${page}".`
+        );
+
+        page = "dashboard";
+    }
+
+
+    updateNavigation(page);
+
+
+    // Keep the URL synchronized with navigation.
+    if (updateHash) {
+        const nextHash = `#${page}`;
+
+        if (window.location.hash !== nextHash) {
+            window.location.hash = nextHash;
+        }
+    }
+
+
+    // Close the mobile sidebar after navigation.
     if (mobileBreakpoint.matches) {
         closeSidebar();
     }
-}
 
 
-/* --------------------------------------------
-   8. UPDATE URL HASH
--------------------------------------------- */
-
-function updateNavigation(pageName) {
-    if (!Object.prototype.hasOwnProperty.call(pages, pageName)) {
-        return;
-    }
-
-    const targetHash = `#${pageName}`;
-
-    if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
-    } else {
-        navigateToPage(pageName);
+    // Refresh products when the Products page is opened.
+    if (page === "products") {
+    refreshProductsPage();
+    } {
+        refreshProductsPageIfAvailable();
     }
 }
 
 
 /* --------------------------------------------
-   9. OPEN SIDEBAR
+   9. SIDEBAR OPEN
 -------------------------------------------- */
 
 function openSidebar() {
-    if (!sidebar || !sidebarToggle) {
-        return;
-    }
-
     if (mobileBreakpoint.matches) {
         sidebar.classList.add("is-open");
 
         if (sidebarBackdrop) {
             sidebarBackdrop.classList.add("is-visible");
-            sidebarBackdrop.setAttribute("aria-hidden", "false");
         }
-    } else {
-        app.classList.remove("sidebar-collapsed");
+
+        sidebarToggle.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        return;
     }
 
-    sidebarToggle.setAttribute("aria-expanded", "true");
+    // On desktop, opening the sidebar means
+    // removing its collapsed state.
+    app.classList.remove("sidebar-collapsed");
+
+    sidebarToggle.setAttribute(
+        "aria-expanded",
+        "true"
+    );
 }
 
 
 /* --------------------------------------------
-   10. CLOSE SIDEBAR
+   10. SIDEBAR CLOSE
 -------------------------------------------- */
 
 function closeSidebar() {
-    if (!sidebar || !sidebarToggle) {
+    if (mobileBreakpoint.matches) {
+        sidebar.classList.remove("is-open");
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.remove("is-visible");
+        }
+
+        sidebarToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
         return;
     }
 
-    sidebar.classList.remove("is-open");
-    app.classList.remove("sidebar-collapsed");
-
-    if (sidebarBackdrop) {
-        sidebarBackdrop.classList.remove("is-visible");
-        sidebarBackdrop.setAttribute("aria-hidden", "true");
-    }
-
-    sidebarToggle.setAttribute("aria-expanded", "false");
+    // Do not change desktop collapsed state here.
+    // Desktop collapse is controlled by the toggle.
 }
 
 
@@ -257,63 +364,108 @@ function toggleSidebar() {
         return;
     }
 
-    const isCollapsed = app.classList.toggle("sidebar-collapsed");
 
-    sidebarToggle.setAttribute(
-        "aria-expanded",
-        String(!isCollapsed)
-    );
+    const isCollapsed =
+        app.classList.contains("sidebar-collapsed");
+
+    if (isCollapsed) {
+        openSidebar();
+    } else {
+        app.classList.add("sidebar-collapsed");
+
+        sidebarToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
 }
 
 
 /* --------------------------------------------
-   12. NAVIGATION EVENT LISTENERS
+   12. INITIALIZE NAVIGATION EVENTS
 -------------------------------------------- */
 
 function initializeNavigation() {
+
     navigationLinks.forEach((link) => {
         link.addEventListener("click", (event) => {
             event.preventDefault();
 
-            const pageName = link.dataset.navigation;
+            const page = link.dataset.navigation;
 
-            if (!pageName) {
-                return;
-            }
-
-            updateNavigation(pageName);
+            navigateToPage(page);
         });
     });
 
-    sidebarToggle.addEventListener("click", toggleSidebar);
 
-    // Browser Back and Forward support.
+    // Handle browser back and forward navigation.
     window.addEventListener("hashchange", () => {
-        navigateToPage(getCurrentPage());
+        const page = getCurrentPage();
+
+        navigateToPage(page, {
+            updateHash: false
+        });
     });
 }
 
 
 /* --------------------------------------------
-   13. SIDEBAR BACKDROP EVENT
+   13. INITIALIZE SIDEBAR BACKDROP
 -------------------------------------------- */
 
 function initializeBackdrop() {
+
+    sidebarBackdrop = document.querySelector(
+        ".sidebar-backdrop"
+    );
+
     if (!sidebarBackdrop) {
-        return;
+        sidebarBackdrop = document.createElement("div");
+
+        sidebarBackdrop.className = "sidebar-backdrop";
+
+        sidebarBackdrop.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        app.appendChild(sidebarBackdrop);
     }
 
-    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    sidebarBackdrop.addEventListener("click", () => {
+        closeSidebar();
+    });
 }
 
 
 /* --------------------------------------------
-   14. KEYBOARD NAVIGATION
+   14. INITIALIZE SIDEBAR BUTTON
+-------------------------------------------- */
+
+function initializeSidebarToggle() {
+    sidebarToggle.addEventListener("click", () => {
+        toggleSidebar();
+    });
+}
+
+
+/* --------------------------------------------
+   15. KEYBOARD NAVIGATION
 -------------------------------------------- */
 
 function initializeKeyboardNavigation() {
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
+
+        if (event.key !== "Escape") {
+            return;
+        }
+
+        // Close mobile sidebar.
+        if (
+            mobileBreakpoint.matches &&
+            sidebar.classList.contains("is-open")
+        ) {
             closeSidebar();
         }
     });
@@ -321,98 +473,133 @@ function initializeKeyboardNavigation() {
 
 
 /* --------------------------------------------
-   15. RESPONSIVE SCREEN CHANGES
+   16. HANDLE RESPONSIVE CHANGES
 -------------------------------------------- */
 
 function handleResponsiveChange() {
-    closeSidebar();
 
-    if (!mobileBreakpoint.matches) {
+    if (mobileBreakpoint.matches) {
+
+        // Remove desktop-only collapsed state.
+        app.classList.remove("sidebar-collapsed");
+
+        // Ensure the sidebar starts closed on mobile.
         sidebar.classList.remove("is-open");
 
         if (sidebarBackdrop) {
             sidebarBackdrop.classList.remove("is-visible");
         }
+
+        sidebarToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    } else {
+
+        // Remove mobile-only classes on desktop.
+        sidebar.classList.remove("is-open");
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.classList.remove("is-visible");
+        }
+
+        // Do not force the desktop sidebar open or closed.
+        // Preserve the user's current desktop state.
+
+        const isCollapsed =
+            app.classList.contains("sidebar-collapsed");
+
+        sidebarToggle.setAttribute(
+            "aria-expanded",
+            String(!isCollapsed)
+        );
     }
 }
 
+
+/* --------------------------------------------
+   17. INITIALIZE RESPONSIVE BEHAVIOR
+-------------------------------------------- */
+
 function initializeResponsiveBehavior() {
+
+    handleResponsiveChange();
+
     if (typeof mobileBreakpoint.addEventListener === "function") {
         mobileBreakpoint.addEventListener(
             "change",
             handleResponsiveChange
         );
     } else {
-        mobileBreakpoint.addListener(handleResponsiveChange);
+        // Fallback for older browsers.
+        mobileBreakpoint.addListener(
+            handleResponsiveChange
+        );
     }
 }
 
 
 /* --------------------------------------------
-   16. INITIALIZE DEFAULT PAGE
+   18. INITIALIZE DEFAULT PAGE
 -------------------------------------------- */
 
 function initializeDefaultPage() {
-    const currentPage = getCurrentPage();
+    const initialPage = getCurrentPage();
 
-    navigateToPage(currentPage);
+    navigateToPage(initialPage, {
+        updateHash: false
+    });
 }
 
 
 /* --------------------------------------------
-   17. INITIALIZE DATA PERSISTENCE
--------------------------------------------- */
-
-function initializeApplicationData() {
-    try {
-        const data = initializeStorage();
-
-        console.log("StockFlow: Application data loaded successfully.");
-
-        console.log("StockFlow data summary:", {
-            products: data.products.length,
-            orders: data.orders.length,
-            stockMovements: data.stockMovements.length,
-            activities: data.activities.length
-        });
-
-        return true;
-    } catch (error) {
-        console.error(
-            "StockFlow: Could not initialize application data.",
-            error
-        );
-
-        return false;
-    }
-}
-
-
-/* --------------------------------------------
-   18. APPLICATION INITIALIZATION
+   19. APPLICATION INITIALIZATION
 -------------------------------------------- */
 
 function initializeApp() {
+
+    // Step 1: Validate the required HTML structure.
     if (!validateApplication()) {
         return;
     }
 
-    // Initialize persistent data first.
-    initializeApplicationData();
 
-    // Initialize the existing STEP 05 interface.
+    // Step 2: Initialize LocalStorage and seed data.
+    const dataReady = initializeApplicationData();
+
+
+    // Step 3: Initialize navigation and sidebar.
     initializeNavigation();
+
     initializeBackdrop();
+
+    initializeSidebarToggle();
+
     initializeKeyboardNavigation();
+
     initializeResponsiveBehavior();
+
+
+    // Step 4: Display the correct initial page.
     initializeDefaultPage();
 
-    console.log("StockFlow application initialized successfully!");
+
+    // Step 5: Initialize Product Management.
+    // This must happen after LocalStorage initialization.
+    if (dataReady) {
+        initializeProductsModule();
+    }
+
+
+    console.log(
+        "StockFlow application initialized successfully."
+    );
 }
 
 
 /* --------------------------------------------
-   19. START APPLICATION
+   20. START APPLICATION
 -------------------------------------------- */
 
 initializeApp();
