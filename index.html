@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,17 +10,598 @@
         content="StockFlow - Smart Inventory and Order Management System"
     >
 
+    <meta name="theme-color" content="#ffffff">
+
     <title>StockFlow | Inventory Management</title>
 
+    <!-- Main stylesheet -->
     <link rel="stylesheet" href="./assets/css/style.css">
-</head>
-<body>
 
-    <main id="app">
-        <h1>StockFlow</h1>
-        <p>Smart Inventory & Order Management System</p>
-    </main>
-
+    <!-- Application entry point -->
     <script type="module" src="./assets/js/app.js"></script>
+</head>
+
+<body>
+    <div id="app" class="app-shell">
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <a href="#dashboard" class="brand-link" aria-label="StockFlow home">
+                    <span class="brand-logo" aria-hidden="true">S</span>
+                    <span class="brand-name">StockFlow</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-navigation" aria-label="Main navigation">
+
+                <p class="navigation-heading">MAIN MENU</p>
+
+                <ul class="navigation-list">
+
+                    <li class="navigation-item">
+                        <a
+                            href="#dashboard"
+                            class="navigation-link active"
+                            data-navigation="dashboard"
+                            aria-current="page"
+                        >
+                            <span class="navigation-icon" aria-hidden="true">▦</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#products"
+                            class="navigation-link"
+                            data-navigation="products"
+                        >
+                            <span class="navigation-icon" aria-hidden="true">□</span>
+                            <span>Products</span>
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#inventory"
+                            class="navigation-link"
+                            data-navigation="inventory"
+                        >
+                            <span class="navigation-icon" aria-hidden="true">▤</span>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#orders"
+                            class="navigation-link"
+                            data-navigation="orders"
+                        >
+                            <span class="navigation-icon" aria-hidden="true">▣</span>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#activity"
+                            class="navigation-link"
+                            data-navigation="activity"
+                        >
+                            <span class="navigation-icon" aria-hidden="true">◷</span>
+                            <span>Activity Log</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>StockFlow Inventory System</p>
+                <span>Version 1.0.0</span>
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             MAIN APPLICATION AREA
+        ========================================== -->
+        <div class="main-wrapper">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebar-toggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >
+                        <span aria-hidden="true">☰</span>
+                    </button>
+
+                    <div class="page-heading">
+                        <h1 id="page-title">Dashboard</h1>
+                        <p id="page-description">
+                            Overview of your inventory and business performance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="global-search">
+                        <label class="visually-hidden" for="global-search-input">
+                            Search StockFlow
+                        </label>
+
+                        <input
+                            type="search"
+                            id="global-search-input"
+                            name="global-search"
+                            placeholder="Search..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <button
+                        type="button"
+                        class="notification-button"
+                        id="notification-button"
+                        aria-label="View notifications"
+                    >
+                        <span aria-hidden="true">♢</span>
+                    </button>
+
+                    <div class="user-profile" id="user-profile">
+                        <div class="user-avatar" aria-hidden="true">A</div>
+
+                        <div class="user-information">
+                            <span class="user-name">Admin</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 PAGE CONTENT
+            ====================================== -->
+            <main class="main-content" id="main-content">
+
+                <!-- =================================
+                     DASHBOARD VIEW
+                ================================== -->
+                <section
+                    class="page-view dashboard-view"
+                    id="dashboard-view"
+                    data-view="dashboard"
+                    aria-labelledby="dashboard-section-title"
+                >
+
+                    <div class="section-header">
+                        <div>
+                            <h2 id="dashboard-section-title">
+                                Business Overview
+                            </h2>
+
+                            <p>
+                                Monitor your products, orders, and inventory.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <!-- SUMMARY STATISTICS -->
+                    <section
+                        class="statistics-grid"
+                        aria-label="Business statistics"
+                    >
+
+                        <article class="stat-card">
+                            <div class="stat-card-header">
+                                <h3>Total Products</h3>
+                                <span aria-hidden="true">□</span>
+                            </div>
+
+                            <p
+                                class="stat-value"
+                                id="total-products"
+                                data-statistic="total-products"
+                            >
+                                —
+                            </p>
+
+                            <p class="stat-description">
+                                Products in your catalog
+                            </p>
+                        </article>
+
+
+                        <article class="stat-card">
+                            <div class="stat-card-header">
+                                <h3>Total Orders</h3>
+                                <span aria-hidden="true">▣</span>
+                            </div>
+
+                            <p
+                                class="stat-value"
+                                id="total-orders"
+                                data-statistic="total-orders"
+                            >
+                                —
+                            </p>
+
+                            <p class="stat-description">
+                                Orders recorded
+                            </p>
+                        </article>
+
+
+                        <article class="stat-card">
+                            <div class="stat-card-header">
+                                <h3>Total Revenue</h3>
+                                <span aria-hidden="true">$</span>
+                            </div>
+
+                            <p
+                                class="stat-value"
+                                id="total-revenue"
+                                data-statistic="total-revenue"
+                            >
+                                —
+                            </p>
+
+                            <p class="stat-description">
+                                Revenue from completed orders
+                            </p>
+                        </article>
+
+
+                        <article class="stat-card">
+                            <div class="stat-card-header">
+                                <h3>Low-stock Products</h3>
+                                <span aria-hidden="true">!</span>
+                            </div>
+
+                            <p
+                                class="stat-value"
+                                id="low-stock-products"
+                                data-statistic="low-stock-products"
+                            >
+                                —
+                            </p>
+
+                            <p class="stat-description">
+                                Products requiring attention
+                            </p>
+                        </article>
+
+                    </section>
+
+
+                    <!-- DASHBOARD DETAIL GRID -->
+                    <div class="dashboard-grid">
+
+                        <!-- LOW-STOCK PRODUCTS -->
+                        <section
+                            class="dashboard-panel low-stock-panel"
+                            aria-labelledby="low-stock-title"
+                        >
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2 id="low-stock-title">
+                                        Low-stock Products
+                                    </h2>
+
+                                    <p>
+                                        Products that need restocking.
+                                    </p>
+                                </div>
+
+                                <a href="#inventory" class="panel-link">
+                                    View inventory
+                                </a>
+                            </div>
+
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Product</th>
+                                            <th scope="col">SKU</th>
+                                            <th scope="col">Stock</th>
+                                            <th scope="col">Threshold</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="dashboard-low-stock-list">
+                                        <!-- Dynamic low-stock rows will be rendered here. -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p
+                                class="empty-state"
+                                id="low-stock-empty-state"
+                            >
+                                No low-stock products to display.
+                            </p>
+
+                        </section>
+
+
+                        <!-- RECENT ORDERS -->
+                        <section
+                            class="dashboard-panel recent-orders-panel"
+                            aria-labelledby="recent-orders-title"
+                        >
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2 id="recent-orders-title">
+                                        Recent Orders
+                                    </h2>
+
+                                    <p>
+                                        Latest customer orders.
+                                    </p>
+                                </div>
+
+                                <a href="#orders" class="panel-link">
+                                    View all orders
+                                </a>
+                            </div>
+
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Order ID</th>
+                                            <th scope="col">Customer</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Amount</th>
+                                            <th scope="col">Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="dashboard-recent-orders">
+                                        <!-- Dynamic recent orders will be rendered here. -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p
+                                class="empty-state"
+                                id="recent-orders-empty-state"
+                            >
+                                No recent orders to display.
+                            </p>
+
+                        </section>
+
+
+                        <!-- TOP-SELLING PRODUCTS -->
+                        <section
+                            class="dashboard-panel top-products-panel"
+                            aria-labelledby="top-products-title"
+                        >
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2 id="top-products-title">
+                                        Top-selling Products
+                                    </h2>
+
+                                    <p>
+                                        Products ranked by units sold.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="top-products-list"
+                                id="dashboard-top-products"
+                            >
+                                <!-- Dynamic top-selling products will be rendered here. -->
+                            </div>
+
+                            <p
+                                class="empty-state"
+                                id="top-products-empty-state"
+                            >
+                                No sales data available yet.
+                            </p>
+
+                        </section>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     PRODUCTS VIEW
+                ================================== -->
+                <section
+                    class="page-view products-view"
+                    id="products-view"
+                    data-view="products"
+                    aria-labelledby="products-section-title"
+                    hidden
+                >
+
+                    <div class="section-header">
+                        <div>
+                            <h2 id="products-section-title">
+                                Product Management
+                            </h2>
+
+                            <p>
+                                Add, edit, search, and manage your products.
+                            </p>
+                        </div>
+
+                        <div class="section-actions">
+                            <button
+                                type="button"
+                                id="add-product-button"
+                                class="primary-button"
+                            >
+                                Add Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="content-panel" id="products-content">
+                        <!-- Product search, filters, sorting, and table will be added in STEP 08. -->
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     INVENTORY VIEW
+                ================================== -->
+                <section
+                    class="page-view inventory-view"
+                    id="inventory-view"
+                    data-view="inventory"
+                    aria-labelledby="inventory-section-title"
+                    hidden
+                >
+
+                    <div class="section-header">
+                        <div>
+                            <h2 id="inventory-section-title">
+                                Inventory Management
+                            </h2>
+
+                            <p>
+                                Monitor stock levels and manage inventory movements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="content-panel" id="inventory-content">
+                        <!-- Inventory table, stock adjustments, and history will be added in STEP 09. -->
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ORDERS VIEW
+                ================================== -->
+                <section
+                    class="page-view orders-view"
+                    id="orders-view"
+                    data-view="orders"
+                    aria-labelledby="orders-section-title"
+                    hidden
+                >
+
+                    <div class="section-header">
+                        <div>
+                            <h2 id="orders-section-title">
+                                Order Management
+                            </h2>
+
+                            <p>
+                                Create orders and manage customer purchases.
+                            </p>
+                        </div>
+
+                        <div class="section-actions">
+                            <button
+                                type="button"
+                                id="create-order-button"
+                                class="primary-button"
+                            >
+                                Create Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="content-panel" id="orders-content">
+                        <!-- Order search, filters, and order table will be added in STEP 10. -->
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ACTIVITY LOG VIEW
+                ================================== -->
+                <section
+                    class="page-view activity-view"
+                    id="activity-view"
+                    data-view="activity"
+                    aria-labelledby="activity-section-title"
+                    hidden
+                >
+
+                    <div class="section-header">
+                        <div>
+                            <h2 id="activity-section-title">
+                                Activity Log
+                            </h2>
+
+                            <p>
+                                Track important actions and changes in StockFlow.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="content-panel" id="activity-content">
+                        <!-- Activity history will be added in STEP 11. -->
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+
+        <!-- =========================================
+             GLOBAL MODAL CONTAINER
+        ========================================== -->
+        <div
+            id="modal-container"
+            class="modal-container"
+            aria-live="polite"
+        >
+            <!-- Future dialogs and forms will be inserted here. -->
+        </div>
+
+
+        <!-- =========================================
+             GLOBAL NOTIFICATION CONTAINER
+        ========================================== -->
+        <div
+            id="notification-container"
+            class="notification-container"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            <!-- Success and error notifications will be inserted here. -->
+        </div>
+
+    </div>
 </body>
 </html>
