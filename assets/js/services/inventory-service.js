@@ -1,9 +1,3 @@
-
-/* ============================================
-   STOCKFLOW - INVENTORY SERVICE
-   STEP 09: INVENTORY MANAGEMENT
-============================================ */
-
 import {
     getCollection,
     saveCollection,
@@ -14,6 +8,8 @@ import {
     generateId,
     getCurrentTimestamp
 } from "../utils/helpers.js";
+
+import { logActivity, ACTIVITY_TYPES } from "./activity-service.js";
 
 
 /* --------------------------------------------
@@ -252,6 +248,22 @@ export function adjustStock({
 
         throw error;
     }
+
+    logActivity({
+        type: ACTIVITY_TYPES.INVENTORY_ADJUSTED,
+        description: `${type === "increase" ? "Increased" : "Decreased"} stock for ${updatedProduct.name} by ${adjustmentQuantity}`,
+        entityType: "product",
+        entityId: updatedProduct.id,
+        details: {
+            adjustmentType: type,
+            quantity: adjustmentQuantity,
+            previousStock,
+            newStock,
+            reason: String(reason).trim(),
+            movementId: movement.id
+        },
+        createdAt: timestamp
+    });
 
     return {
         success: true,

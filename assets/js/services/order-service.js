@@ -1,4 +1,3 @@
-
 import {
   getCollection,
   saveCollection,
@@ -10,6 +9,8 @@ import {
   generateOrderNumber,
   getCurrentTimestamp
 } from "../utils/helpers.js";
+
+import { logActivity, ACTIVITY_TYPES } from "./activity-service.js";
 
 const VALID_STATUSES = ["Pending", "Processing", "Completed", "Cancelled"];
 
@@ -218,6 +219,20 @@ export function createOrder({ customer, items }) {
       movements: [...movements, ...newMovements]
     });
 
+    logActivity({
+      type: ACTIVITY_TYPES.ORDER_CREATED,
+      description: `Created order: ${order.orderNumber}`,
+      entityType: "order",
+      entityId: order.id,
+      details: {
+        customerName: order.customer.name,
+        itemCount: order.items.length,
+        totalAmount: order.totalAmount,
+        status: order.status
+      },
+      createdAt: now
+    });
+
     return result(true, order);
   } catch (error) {
     console.error("Order creation failed:", error);
@@ -270,6 +285,19 @@ export function updateOrderStatus(orderId, newStatus) {
 
   try {
     saveCollection(STORAGE_KEYS.ORDERS, updatedOrders);
+
+    logActivity({
+      type: ACTIVITY_TYPES.ORDER_STATUS_CHANGED,
+      description: `Order ${order.orderNumber} status changed from ${order.status} to ${newStatus}`,
+      entityType: "order",
+      entityId: order.id,
+      details: {
+        previousStatus: order.status,
+        newStatus
+      },
+      createdAt: updatedOrders[orderIndex].updatedAt
+    });
+
     return result(true, updatedOrders[orderIndex]);
   } catch (error) {
     console.error("Order status update failed:", error);
@@ -360,6 +388,23 @@ export function cancelOrder(orderId) {
       products: updatedProducts,
       orders: updatedOrders,
       movements: [...movements, ...restorationMovements]
+    });
+
+    logActivity({
+      type: ACTIVITY_TYPES.ORDER_CANCELLED,
+      description: `Cancelled order: ${order.orderNumber}`,
+      entityType: "order",
+      entityId: order.id,
+      details: {
+        previousStatus: order.status,
+        restoredItemCount: order.items.length,
+        restoredQuantities: order.items.map((item) => ({
+          productId: item.productId,
+          productName: item.productName,
+          quantity: item.quantity
+        }))
+      },
+      createdAt: now
     });
 
     return result(true, updatedOrders[orderIndex]);

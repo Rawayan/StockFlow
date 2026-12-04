@@ -1,9 +1,3 @@
-
-/* ============================================
-   STOCKFLOW - PRODUCT SERVICE
-   STEP 08: PRODUCT MANAGEMENT
-============================================ */
-
 import {
     getCollection,
     saveCollection,
@@ -20,6 +14,8 @@ import {
     validateProduct,
     validateProductCollection
 } from "../utils/validators.js";
+
+import { logActivity, ACTIVITY_TYPES } from "./activity-service.js";
 
 
 /* --------------------------------------------
@@ -90,6 +86,19 @@ export function addProduct(productData) {
 
     saveCollection(STORAGE_KEYS.PRODUCTS, updatedProducts);
 
+    logActivity({
+        type: ACTIVITY_TYPES.PRODUCT_CREATED,
+        description: `Created product: ${product.name}`,
+        entityType: "product",
+        entityId: product.id,
+        details: {
+            sku: product.sku,
+            category: product.category,
+            initialStock: product.stock
+        },
+        createdAt: product.createdAt
+    });
+
     return {
         success: true,
         product
@@ -155,6 +164,28 @@ export function updateProduct(productId, productData) {
     }
 
     saveCollection(STORAGE_KEYS.PRODUCTS, updatedProducts);
+
+    const changedFields = [
+        "name",
+        "sku",
+        "category",
+        "price",
+        "stock",
+        "lowStockThreshold"
+    ].filter((field) => existingProduct[field] !== updatedProduct[field]);
+
+    logActivity({
+        type: ACTIVITY_TYPES.PRODUCT_UPDATED,
+        description: `Updated product: ${updatedProduct.name}`,
+        entityType: "product",
+        entityId: updatedProduct.id,
+        details: {
+            changedFields,
+            previousName: existingProduct.name,
+            currentName: updatedProduct.name
+        },
+        createdAt: updatedProduct.updatedAt
+    });
 
     return {
         success: true,

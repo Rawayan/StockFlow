@@ -1,4 +1,3 @@
-
 import { initializeStorage } from "./services/storage.js";
 
 import {
@@ -15,6 +14,11 @@ import {
   initializeOrdersModule,
   refreshOrdersPage
 } from "./modules/orders.js";
+
+import {
+  initializeActivityModule,
+  refreshActivityPage
+} from "./modules/activity.js";
 
 const app = document.getElementById("app");
 const sidebar = document.getElementById("sidebar");
@@ -100,6 +104,7 @@ function refreshPageModule(page) {
   if (page === "products") refreshProductsPage();
   if (page === "inventory") refreshInventoryPage();
   if (page === "orders") refreshOrdersPage();
+  if (page === "activity") refreshActivityPage();
 }
 
 function navigateToPage(page) {
@@ -181,6 +186,7 @@ function verifyRequiredElements() {
     "products-content",
     "inventory-content",
     "orders-content",
+    "activity-content",
     "modal-container"
   ];
 
@@ -226,6 +232,7 @@ function initializeApplication() {
     initializeProductsModule();
     initializeInventoryModule();
     initializeOrdersModule();
+    initializeActivityModule();
 
     initializeNavigation();
 
