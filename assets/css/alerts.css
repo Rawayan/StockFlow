@@ -1,0 +1,428 @@
+
+/* ============================================
+   STOCKFLOW - SMART STOCK ALERTS
+   STEP 14: ALERT CENTER STYLES
+============================================ */
+
+/* --------------------------------------------
+   1. ALERT WRAPPER
+-------------------------------------------- */
+
+.stock-alert-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --------------------------------------------
+   2. ALERT BADGE
+-------------------------------------------- */
+
+.stock-alert-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    z-index: 5;
+
+    display: flex;
+    min-width: 19px;
+    height: 19px;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 5px;
+
+    color: #ffffff;
+    background: #dc3545;
+
+    border: 2px solid var(--color-surface);
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stock-alert-badge[hidden] {
+    display: none;
+}
+
+/* --------------------------------------------
+   3. ALERT PANEL
+-------------------------------------------- */
+
+.stock-alert-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 1000;
+
+    width: min(390px, calc(100vw - 32px));
+    max-height: min(580px, calc(100vh - 110px));
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 40px rgb(0 0 0 / 14%);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+.stock-alert-panel.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------
+   4. PANEL HEADER
+-------------------------------------------- */
+
+.stock-alert-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px 18px 14px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.stock-alert-panel-header h3 {
+    margin: 0 0 5px;
+
+    color: var(--color-text);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.stock-alert-panel-header p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 12px;
+}
+
+.stock-alert-close {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-text-secondary);
+    background: transparent;
+
+    border: 0;
+    border-radius: 6px;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+.stock-alert-close:hover {
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+/* --------------------------------------------
+   5. ALERT SUMMARY
+-------------------------------------------- */
+
+.stock-alert-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    padding: 14px 18px;
+}
+
+.stock-alert-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.stock-alert-summary-card strong {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.stock-alert-summary-card span {
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+.out-summary {
+    background: rgb(220 53 69 / 7%);
+}
+
+.out-summary strong {
+    color: #dc3545;
+}
+
+.low-summary {
+    background: rgb(245 158 11 / 8%);
+}
+
+.low-summary strong {
+    color: #d97706;
+}
+
+/* --------------------------------------------
+   6. ALERT LIST
+-------------------------------------------- */
+
+.stock-alert-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 4px 18px 16px;
+}
+
+.stock-alert-section {
+    margin-top: 14px;
+}
+
+.stock-alert-section h4 {
+    margin: 0 0 10px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------
+   7. ALERT ITEM
+-------------------------------------------- */
+
+.stock-alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.stock-alert-item:last-child {
+    border-bottom: 0;
+}
+
+.stock-alert-icon {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.stock-alert-out .stock-alert-icon {
+    color: #dc3545;
+    background: rgb(220 53 69 / 12%);
+}
+
+.stock-alert-low .stock-alert-icon {
+    color: #d97706;
+    background: rgb(245 158 11 / 15%);
+}
+
+.stock-alert-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.stock-alert-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stock-alert-heading strong {
+    overflow-wrap: anywhere;
+
+    color: var(--color-text);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.stock-alert-details p {
+    margin: 5px 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.stock-alert-details small {
+    color: var(--color-text-muted);
+    font-size: 10px;
+}
+
+.stock-alert-status {
+    flex-shrink: 0;
+
+    padding: 4px 7px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.status-out {
+    color: #dc3545;
+    background: rgb(220 53 69 / 12%);
+}
+
+.status-low {
+    color: #b7791f;
+    background: rgb(245 158 11 / 15%);
+}
+
+/* --------------------------------------------
+   8. EMPTY ALERT STATE
+-------------------------------------------- */
+
+.stock-alert-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 34px 22px;
+
+    text-align: center;
+}
+
+.stock-alert-empty-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 12px;
+
+    color: #16834b;
+    background: rgb(22 163 74 / 12%);
+
+    border-radius: 50%;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.stock-alert-empty h4 {
+    margin: 0 0 7px;
+
+    color: var(--color-text);
+
+    font-size: 14px;
+}
+
+.stock-alert-empty p {
+    max-width: 260px;
+    margin: 0;
+
+    color: var(--color-text-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------
+   9. PANEL FOOTER
+-------------------------------------------- */
+
+.stock-alert-footer {
+    padding: 13px 18px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.stock-alert-view-button {
+    width: 100%;
+
+    padding: 10px 14px;
+
+    color: #ffffff;
+    background: var(--color-primary);
+
+    border: 0;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s ease;
+}
+
+.stock-alert-view-button:hover {
+    opacity: 0.9;
+}
+
+/* --------------------------------------------
+   10. RESPONSIVE
+-------------------------------------------- */
+
+@media (max-width: 600px) {
+    .stock-alert-panel {
+        position: fixed;
+
+        top: 70px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        max-height: calc(100vh - 90px);
+    }
+
+    .stock-alert-heading {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stock-alert-panel {
+        transition: none;
+    }
+}
