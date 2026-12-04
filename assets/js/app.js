@@ -2,7 +2,11 @@
 /* ============================================
    STOCKFLOW - APPLICATION ENTRY POINT
    STEP 05: RESPONSIVE LAYOUT & NAVIGATION
+   STEP 06: LOCALSTORAGE & DATA PERSISTENCE
 ============================================ */
+
+import { initializeStorage } from "./services/storage.js";
+
 
 /* --------------------------------------------
    1. APPLICATION ELEMENTS
@@ -16,6 +20,7 @@ const pageDescription = document.getElementById("page-description");
 
 const navigationLinks = document.querySelectorAll("[data-navigation]");
 const pageViews = document.querySelectorAll("[data-view]");
+
 
 /* --------------------------------------------
    2. PAGE CONFIGURATION
@@ -53,11 +58,13 @@ const pages = {
     }
 };
 
+
 /* --------------------------------------------
    3. RESPONSIVE BREAKPOINT
 -------------------------------------------- */
 
 const mobileBreakpoint = window.matchMedia("(max-width: 1024px)");
+
 
 /* --------------------------------------------
    4. SIDEBAR BACKDROP
@@ -76,6 +83,7 @@ if (app && !sidebarBackdrop) {
 
     app.appendChild(sidebarBackdrop);
 }
+
 
 /* --------------------------------------------
    5. VALIDATE APPLICATION ELEMENTS
@@ -106,6 +114,7 @@ function validateApplication() {
     return true;
 }
 
+
 /* --------------------------------------------
    6. DETERMINE CURRENT PAGE
 -------------------------------------------- */
@@ -119,6 +128,7 @@ function getCurrentPage() {
 
     return "dashboard";
 }
+
 
 /* --------------------------------------------
    7. UPDATE PAGE CONTENT
@@ -138,7 +148,7 @@ function navigateToPage(pageName) {
     // Update page description.
     pageDescription.textContent = page.description;
 
-    // Show the selected view and hide all other views.
+    // Show selected view and hide the others.
     pageViews.forEach((view) => {
         const isActive = view.dataset.view === pageName;
 
@@ -165,6 +175,7 @@ function navigateToPage(pageName) {
     }
 }
 
+
 /* --------------------------------------------
    8. UPDATE URL HASH
 -------------------------------------------- */
@@ -179,16 +190,13 @@ function updateNavigation(pageName) {
     if (window.location.hash !== targetHash) {
         window.location.hash = targetHash;
     } else {
-        // Clicking the currently selected page should
-        // still ensure the correct view is displayed.
         navigateToPage(pageName);
     }
 }
 
+
 /* --------------------------------------------
-   9. SIDEBAR OPEN
-   Mobile and tablet: Overlay sidebar.
-   Desktop: No overlay required.
+   9. OPEN SIDEBAR
 -------------------------------------------- */
 
 function openSidebar() {
@@ -210,8 +218,9 @@ function openSidebar() {
     sidebarToggle.setAttribute("aria-expanded", "true");
 }
 
+
 /* --------------------------------------------
-   10. SIDEBAR CLOSE
+   10. CLOSE SIDEBAR
 -------------------------------------------- */
 
 function closeSidebar() {
@@ -230,6 +239,7 @@ function closeSidebar() {
     sidebarToggle.setAttribute("aria-expanded", "false");
 }
 
+
 /* --------------------------------------------
    11. SIDEBAR TOGGLE
 -------------------------------------------- */
@@ -247,7 +257,6 @@ function toggleSidebar() {
         return;
     }
 
-    // Desktop sidebar collapse.
     const isCollapsed = app.classList.toggle("sidebar-collapsed");
 
     sidebarToggle.setAttribute(
@@ -255,6 +264,7 @@ function toggleSidebar() {
         String(!isCollapsed)
     );
 }
+
 
 /* --------------------------------------------
    12. NAVIGATION EVENT LISTENERS
@@ -275,14 +285,14 @@ function initializeNavigation() {
         });
     });
 
-    // Sidebar toggle button.
     sidebarToggle.addEventListener("click", toggleSidebar);
 
-    // Browser Back and Forward navigation.
+    // Browser Back and Forward support.
     window.addEventListener("hashchange", () => {
         navigateToPage(getCurrentPage());
     });
 }
+
 
 /* --------------------------------------------
    13. SIDEBAR BACKDROP EVENT
@@ -296,8 +306,9 @@ function initializeBackdrop() {
     sidebarBackdrop.addEventListener("click", closeSidebar);
 }
 
+
 /* --------------------------------------------
-   14. CLOSE SIDEBAR WITH ESCAPE KEY
+   14. KEYBOARD NAVIGATION
 -------------------------------------------- */
 
 function initializeKeyboardNavigation() {
@@ -308,16 +319,15 @@ function initializeKeyboardNavigation() {
     });
 }
 
+
 /* --------------------------------------------
-   15. HANDLE RESPONSIVE SCREEN CHANGES
+   15. RESPONSIVE SCREEN CHANGES
 -------------------------------------------- */
 
 function handleResponsiveChange() {
     closeSidebar();
 
     if (!mobileBreakpoint.matches) {
-        // Remove mobile-specific state when returning
-        // to desktop layout.
         sidebar.classList.remove("is-open");
 
         if (sidebarBackdrop) {
@@ -327,17 +337,16 @@ function handleResponsiveChange() {
 }
 
 function initializeResponsiveBehavior() {
-    // Modern browser API.
     if (typeof mobileBreakpoint.addEventListener === "function") {
         mobileBreakpoint.addEventListener(
             "change",
             handleResponsiveChange
         );
     } else {
-        // Compatibility fallback for older browsers.
         mobileBreakpoint.addListener(handleResponsiveChange);
     }
 }
+
 
 /* --------------------------------------------
    16. INITIALIZE DEFAULT PAGE
@@ -349,8 +358,38 @@ function initializeDefaultPage() {
     navigateToPage(currentPage);
 }
 
+
 /* --------------------------------------------
-   17. APPLICATION INITIALIZATION
+   17. INITIALIZE DATA PERSISTENCE
+-------------------------------------------- */
+
+function initializeApplicationData() {
+    try {
+        const data = initializeStorage();
+
+        console.log("StockFlow: Application data loaded successfully.");
+
+        console.log("StockFlow data summary:", {
+            products: data.products.length,
+            orders: data.orders.length,
+            stockMovements: data.stockMovements.length,
+            activities: data.activities.length
+        });
+
+        return true;
+    } catch (error) {
+        console.error(
+            "StockFlow: Could not initialize application data.",
+            error
+        );
+
+        return false;
+    }
+}
+
+
+/* --------------------------------------------
+   18. APPLICATION INITIALIZATION
 -------------------------------------------- */
 
 function initializeApp() {
@@ -358,15 +397,22 @@ function initializeApp() {
         return;
     }
 
+    // Initialize persistent data first.
+    initializeApplicationData();
+
+    // Initialize the existing STEP 05 interface.
     initializeNavigation();
     initializeBackdrop();
     initializeKeyboardNavigation();
     initializeResponsiveBehavior();
-
     initializeDefaultPage();
 
     console.log("StockFlow application initialized successfully!");
 }
 
-// Start the application.
+
+/* --------------------------------------------
+   19. START APPLICATION
+-------------------------------------------- */
+
 initializeApp();
