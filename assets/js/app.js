@@ -1,12 +1,13 @@
 
 /* ============================================
    STOCKFLOW - MAIN APPLICATION
-   STEP 08: PRODUCT MANAGEMENT INTEGRATION
+   STEP 09: INVENTORY MANAGEMENT INTEGRATION
 
    Includes:
    - STEP 05: Navigation and responsive sidebar
    - STEP 06: LocalStorage initialization
-   - STEP 08: Product Management initialization
+   - STEP 08: Product Management
+   - STEP 09: Inventory Management
 ============================================ */
 
 import { initializeStorage } from "./services/storage.js";
@@ -17,8 +18,9 @@ import {
 } from "./modules/products.js";
 
 import {
-    initializeProductsModule
-} from "./modules/products.js";
+    initializeInventoryModule,
+    refreshInventoryPage
+} from "./modules/inventory.js";
 
 
 /* --------------------------------------------
@@ -26,13 +28,10 @@ import {
 -------------------------------------------- */
 
 const app = document.getElementById("app");
-
 const sidebar = document.getElementById("sidebar");
-
 const sidebarToggle = document.getElementById("sidebar-toggle");
 
 const pageTitle = document.getElementById("page-title");
-
 const pageDescription = document.getElementById("page-description");
 
 const navigationLinks = document.querySelectorAll(
@@ -93,25 +92,22 @@ let sidebarBackdrop = null;
 
 function validateApplication() {
     const requiredElements = [
+        { name: "#app", element: app },
+        { name: "#sidebar", element: sidebar },
+        { name: "#sidebar-toggle", element: sidebarToggle },
+        { name: "#page-title", element: pageTitle },
+        { name: "#page-description", element: pageDescription },
         {
-            name: "#app",
-            element: app
+            name: "#products-content",
+            element: document.getElementById("products-content")
         },
         {
-            name: "#sidebar",
-            element: sidebar
+            name: "#inventory-content",
+            element: document.getElementById("inventory-content")
         },
         {
-            name: "#sidebar-toggle",
-            element: sidebarToggle
-        },
-        {
-            name: "#page-title",
-            element: pageTitle
-        },
-        {
-            name: "#page-description",
-            element: pageDescription
+            name: "#modal-container",
+            element: document.getElementById("modal-container")
         }
     ];
 
@@ -201,47 +197,29 @@ function getCurrentPage() {
 -------------------------------------------- */
 
 function updateNavigation(page) {
-
-    // Update active navigation links.
     navigationLinks.forEach((link) => {
-        const isActive =
-            link.dataset.navigation === page;
+        const isActive = link.dataset.navigation === page;
 
-        link.classList.toggle(
-            "active",
-            isActive
-        );
+        link.classList.toggle("active", isActive);
 
         if (isActive) {
-            link.setAttribute(
-                "aria-current",
-                "page"
-            );
+            link.setAttribute("aria-current", "page");
         } else {
             link.removeAttribute("aria-current");
         }
     });
 
 
-    // Show the selected page and hide the others.
     pageViews.forEach((view) => {
-        const isActive =
-            view.dataset.view === page;
+        const isActive = view.dataset.view === page;
 
-        view.classList.toggle(
-            "is-active",
-            isActive
-        );
-
+        view.classList.toggle("is-active", isActive);
         view.hidden = !isActive;
     });
 
 
-    // Update the topbar title and description.
     pageTitle.textContent = pages[page].title;
-
-    pageDescription.textContent =
-        pages[page].description;
+    pageDescription.textContent = pages[page].description;
 }
 
 
@@ -250,9 +228,7 @@ function updateNavigation(page) {
 -------------------------------------------- */
 
 function navigateToPage(page, options = {}) {
-    const {
-        updateHash = true
-    } = options;
+    const { updateHash = true } = options;
 
     if (!pages[page]) {
         console.warn(
@@ -262,11 +238,9 @@ function navigateToPage(page, options = {}) {
         page = "dashboard";
     }
 
-
     updateNavigation(page);
 
 
-    // Keep the URL synchronized with navigation.
     if (updateHash) {
         const nextHash = `#${page}`;
 
@@ -276,17 +250,18 @@ function navigateToPage(page, options = {}) {
     }
 
 
-    // Close the mobile sidebar after navigation.
     if (mobileBreakpoint.matches) {
         closeSidebar();
     }
 
 
-    // Refresh products when the Products page is opened.
+    // Refresh the selected module when its page is opened.
     if (page === "products") {
-    refreshProductsPage();
-    } {
-        refreshProductsPageIfAvailable();
+        refreshProductsPage();
+    }
+
+    if (page === "inventory") {
+        refreshInventoryPage();
     }
 }
 
@@ -303,22 +278,14 @@ function openSidebar() {
             sidebarBackdrop.classList.add("is-visible");
         }
 
-        sidebarToggle.setAttribute(
-            "aria-expanded",
-            "true"
-        );
+        sidebarToggle.setAttribute("aria-expanded", "true");
 
         return;
     }
 
-    // On desktop, opening the sidebar means
-    // removing its collapsed state.
     app.classList.remove("sidebar-collapsed");
 
-    sidebarToggle.setAttribute(
-        "aria-expanded",
-        "true"
-    );
+    sidebarToggle.setAttribute("aria-expanded", "true");
 }
 
 
@@ -334,16 +301,10 @@ function closeSidebar() {
             sidebarBackdrop.classList.remove("is-visible");
         }
 
-        sidebarToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        return;
+        sidebarToggle.setAttribute("aria-expanded", "false");
     }
 
-    // Do not change desktop collapsed state here.
-    // Desktop collapse is controlled by the toggle.
+    // Do not modify desktop collapsed state here.
 }
 
 
@@ -364,7 +325,6 @@ function toggleSidebar() {
         return;
     }
 
-
     const isCollapsed =
         app.classList.contains("sidebar-collapsed");
 
@@ -373,10 +333,7 @@ function toggleSidebar() {
     } else {
         app.classList.add("sidebar-collapsed");
 
-        sidebarToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+        sidebarToggle.setAttribute("aria-expanded", "false");
     }
 }
 
@@ -386,23 +343,17 @@ function toggleSidebar() {
 -------------------------------------------- */
 
 function initializeNavigation() {
-
     navigationLinks.forEach((link) => {
         link.addEventListener("click", (event) => {
             event.preventDefault();
 
-            const page = link.dataset.navigation;
-
-            navigateToPage(page);
+            navigateToPage(link.dataset.navigation);
         });
     });
 
 
-    // Handle browser back and forward navigation.
     window.addEventListener("hashchange", () => {
-        const page = getCurrentPage();
-
-        navigateToPage(page, {
+        navigateToPage(getCurrentPage(), {
             updateHash: false
         });
     });
@@ -414,7 +365,6 @@ function initializeNavigation() {
 -------------------------------------------- */
 
 function initializeBackdrop() {
-
     sidebarBackdrop = document.querySelector(
         ".sidebar-backdrop"
     );
@@ -432,7 +382,6 @@ function initializeBackdrop() {
         app.appendChild(sidebarBackdrop);
     }
 
-
     sidebarBackdrop.addEventListener("click", () => {
         closeSidebar();
     });
@@ -440,7 +389,7 @@ function initializeBackdrop() {
 
 
 /* --------------------------------------------
-   14. INITIALIZE SIDEBAR BUTTON
+   14. INITIALIZE SIDEBAR TOGGLE
 -------------------------------------------- */
 
 function initializeSidebarToggle() {
@@ -456,12 +405,10 @@ function initializeSidebarToggle() {
 
 function initializeKeyboardNavigation() {
     document.addEventListener("keydown", (event) => {
-
         if (event.key !== "Escape") {
             return;
         }
 
-        // Close mobile sidebar.
         if (
             mobileBreakpoint.matches &&
             sidebar.classList.contains("is-open")
@@ -477,35 +424,23 @@ function initializeKeyboardNavigation() {
 -------------------------------------------- */
 
 function handleResponsiveChange() {
-
     if (mobileBreakpoint.matches) {
-
-        // Remove desktop-only collapsed state.
         app.classList.remove("sidebar-collapsed");
 
-        // Ensure the sidebar starts closed on mobile.
         sidebar.classList.remove("is-open");
 
         if (sidebarBackdrop) {
             sidebarBackdrop.classList.remove("is-visible");
         }
 
-        sidebarToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
+        sidebarToggle.setAttribute("aria-expanded", "false");
 
     } else {
-
-        // Remove mobile-only classes on desktop.
         sidebar.classList.remove("is-open");
 
         if (sidebarBackdrop) {
             sidebarBackdrop.classList.remove("is-visible");
         }
-
-        // Do not force the desktop sidebar open or closed.
-        // Preserve the user's current desktop state.
 
         const isCollapsed =
             app.classList.contains("sidebar-collapsed");
@@ -523,16 +458,16 @@ function handleResponsiveChange() {
 -------------------------------------------- */
 
 function initializeResponsiveBehavior() {
-
     handleResponsiveChange();
 
-    if (typeof mobileBreakpoint.addEventListener === "function") {
+    if (
+        typeof mobileBreakpoint.addEventListener === "function"
+    ) {
         mobileBreakpoint.addEventListener(
             "change",
             handleResponsiveChange
         );
     } else {
-        // Fallback for older browsers.
         mobileBreakpoint.addListener(
             handleResponsiveChange
         );
@@ -545,9 +480,7 @@ function initializeResponsiveBehavior() {
 -------------------------------------------- */
 
 function initializeDefaultPage() {
-    const initialPage = getCurrentPage();
-
-    navigateToPage(initialPage, {
+    navigateToPage(getCurrentPage(), {
         updateHash: false
     });
 }
@@ -558,18 +491,16 @@ function initializeDefaultPage() {
 -------------------------------------------- */
 
 function initializeApp() {
-
-    // Step 1: Validate the required HTML structure.
     if (!validateApplication()) {
         return;
     }
 
 
-    // Step 2: Initialize LocalStorage and seed data.
+    // Initialize LocalStorage before feature modules.
     const dataReady = initializeApplicationData();
 
 
-    // Step 3: Initialize navigation and sidebar.
+    // Initialize shared application behavior.
     initializeNavigation();
 
     initializeBackdrop();
@@ -581,14 +512,14 @@ function initializeApp() {
     initializeResponsiveBehavior();
 
 
-    // Step 4: Display the correct initial page.
+    // Display the initial page.
     initializeDefaultPage();
 
 
-    // Step 5: Initialize Product Management.
-    // This must happen after LocalStorage initialization.
+    // Initialize modules after data is available.
     if (dataReady) {
         initializeProductsModule();
+        initializeInventoryModule();
     }
 
 
