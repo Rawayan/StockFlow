@@ -1,33 +1,37 @@
 import { initializeStorage } from "./services/storage.js";
 
 import {
-  initializeDashboardModule,
-  refreshDashboardPage
-} from "./modules/dashboard.js";
+    initializeFeedbackModule
+} from "./modules/feedback.js";
 
 import {
-  initializeProductsModule,
-  refreshProductsPage
+    initializeProductsModule,
+    refreshProductsPage
 } from "./modules/products.js";
 
 import {
-  initializeInventoryModule,
-  refreshInventoryPage
+    initializeInventoryModule,
+    refreshInventoryPage
 } from "./modules/inventory.js";
 
 import {
-  initializeOrdersModule,
-  refreshOrdersPage
+    initializeOrdersModule,
+    refreshOrdersPage
 } from "./modules/orders.js";
 
 import {
-  initializeActivityModule,
-  refreshActivityPage
+    initializeActivityModule,
+    refreshActivityPage
 } from "./modules/activity.js";
 
+import {
+    initializeDashboardModule,
+    refreshDashboardPage
+} from "./modules/dashboard.js";
 
 /* --------------------------------------------
-   1. DOM ELEMENTS
+
+1. DOM ELEMENTS
 -------------------------------------------- */
 
 const app = document.getElementById("app");
@@ -36,361 +40,380 @@ const sidebarToggle = document.getElementById("sidebar-toggle");
 const pageTitle = document.getElementById("page-title");
 const pageDescription = document.getElementById("page-description");
 
-const navigationLinks = document.querySelectorAll("[data-navigation]");
+const navigationLinks = document.querySelectorAll(
+    "[data-navigation]"
+);
+
 const pageViews = document.querySelectorAll("[data-view]");
 
-
 /* --------------------------------------------
-   2. PAGE CONFIGURATION
+2. PAGE CONFIGURATION
 -------------------------------------------- */
 
 const pages = {
-  dashboard: {
-    title: "Dashboard",
-    description: "Overview of your inventory and business performance."
-  },
+    dashboard: {
+        title: "Dashboard",
+        description: "Overview of your inventory and business performance."
+    },
 
-  products: {
-    title: "Products",
-    description: "Manage your product catalog."
-  },
+products: {
+        title: "Products",
+        description: "Manage your product catalog."
+    },
 
-  inventory: {
-    title: "Inventory",
-    description: "Monitor stock levels and manage stock adjustments."
-  },
+inventory: {
+        title: "Inventory",
+        description: "Monitor stock levels and manage stock adjustments."
+    },
 
-  orders: {
-    title: "Orders",
-    description: "Manage customer orders and order statuses."
-  },
+orders: {
+        title: "Orders",
+        description: "Manage customer orders and order statuses."
+    },
 
-  activity: {
-    title: "Activity Log",
-    description: "Review recent system activities."
-  }
+activity: {
+        title: "Activity Log",
+        description: "Review recent system activities."
+    }
 };
 
-
 /* --------------------------------------------
-   3. RESPONSIVE SIDEBAR
+3. SIDEBAR STATE
 -------------------------------------------- */
 
 const mobileQuery = window.matchMedia("(max-width: 1024px)");
 
-let sidebarBackdrop = document.querySelector(".sidebar-backdrop");
-
-
-function createSidebarBackdrop() {
-  if (sidebarBackdrop) return;
-
-  sidebarBackdrop = document.createElement("div");
-
-  sidebarBackdrop.className = "sidebar-backdrop";
-
-  sidebarBackdrop.setAttribute("aria-hidden", "true");
-
-  document.body.appendChild(sidebarBackdrop);
-
-  sidebarBackdrop.addEventListener("click", closeSidebar);
-}
-
-
-function openSidebar() {
-  if (!sidebar || !mobileQuery.matches) return;
-
-  sidebar.classList.add("is-open");
-
-  sidebarBackdrop?.classList.add("is-visible");
-
-  document.body.classList.add("sidebar-open");
-}
-
-
-function closeSidebar() {
-  if (!sidebar) return;
-
-  if (mobileQuery.matches) {
-    sidebar.classList.remove("is-open");
-
-    sidebarBackdrop?.classList.remove("is-visible");
-
-    document.body.classList.remove("sidebar-open");
-  }
-}
-
-
-function toggleSidebar() {
-  if (!sidebar) return;
-
-  if (mobileQuery.matches) {
-    if (sidebar.classList.contains("is-open")) {
-      closeSidebar();
-    } else {
-      openSidebar();
-    }
-
-    return;
-  }
-
-  app?.classList.toggle("sidebar-collapsed");
-}
-
+let sidebarBackdrop = document.querySelector(
+    ".sidebar-backdrop"
+);
 
 /* --------------------------------------------
-   4. REFRESH PAGE MODULES
+4. SIDEBAR BACKDROP
+-------------------------------------------- */
+
+function createSidebarBackdrop() {
+    if (sidebarBackdrop) return;
+
+    sidebarBackdrop = document.createElement("div");
+
+    sidebarBackdrop.className = "sidebar-backdrop";
+
+    sidebarBackdrop.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(sidebarBackdrop);
+
+sidebarBackdrop.addEventListener("click", closeSidebar);
+}
+
+/* --------------------------------------------
+5. OPEN SIDEBAR
+-------------------------------------------- */
+
+function openSidebar() {
+    if (!sidebar || !mobileQuery.matches) return;
+
+    sidebar.classList.add("is-open");
+
+    sidebarBackdrop?.classList.add("is-visible");
+
+document.body.classList.add("sidebar-open");
+}
+
+/* --------------------------------------------
+6. CLOSE SIDEBAR
+-------------------------------------------- */
+
+function closeSidebar() {
+    if (!sidebar) return;
+
+if (mobileQuery.matches) {
+        sidebar.classList.remove("is-open");
+
+        sidebarBackdrop?.classList.remove("is-visible");
+
+document.body.classList.remove("sidebar-open");
+    }
+}
+
+/* --------------------------------------------
+7. TOGGLE SIDEBAR
+-------------------------------------------- */
+
+function toggleSidebar() {
+    if (!sidebar) return;
+
+if (mobileQuery.matches) {
+        if (sidebar.classList.contains("is-open")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+return;
+    }
+
+app?.classList.toggle("sidebar-collapsed");
+}
+
+/* --------------------------------------------
+8. REFRESH ACTIVE PAGE MODULE
 -------------------------------------------- */
 
 function refreshPageModule(page) {
-  if (page === "dashboard") {
-    refreshDashboardPage();
-  }
+    if (page === "dashboard") {
+        refreshDashboardPage();
+    }
 
-  if (page === "products") {
-    refreshProductsPage();
-  }
+if (page === "products") {
+        refreshProductsPage();
+    }
 
-  if (page === "inventory") {
-    refreshInventoryPage();
-  }
+if (page === "inventory") {
+        refreshInventoryPage();
+    }
 
-  if (page === "orders") {
-    refreshOrdersPage();
-  }
+if (page === "orders") {
+        refreshOrdersPage();
+    }
 
-  if (page === "activity") {
-    refreshActivityPage();
-  }
+if (page === "activity") {
+        refreshActivityPage();
+    }
 }
 
-
 /* --------------------------------------------
-   5. NAVIGATE BETWEEN PAGES
+9. NAVIGATE TO PAGE
 -------------------------------------------- */
 
 function navigateToPage(page) {
-  if (!pages[page]) {
-    page = "dashboard";
-  }
-
-  navigationLinks.forEach((link) => {
-    const isActive = link.dataset.navigation === page;
-
-    link.classList.toggle("active", isActive);
-
-    if (isActive) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
+    if (!pages[page]) {
+        page = "dashboard";
     }
-  });
 
-  pageViews.forEach((view) => {
-    const isActive = view.dataset.view === page;
+navigationLinks.forEach((link) => {
+        const isActive = link.dataset.navigation === page;
 
-    view.hidden = !isActive;
+        link.classList.toggle("active", isActive);
 
-    view.classList.toggle("active", isActive);
-  });
+if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
 
-  if (pageTitle) {
-    pageTitle.textContent = pages[page].title;
-  }
+pageViews.forEach((view) => {
+        const isActive = view.dataset.view === page;
 
-  if (pageDescription) {
-    pageDescription.textContent = pages[page].description;
-  }
+        view.hidden = !isActive;
 
-  refreshPageModule(page);
+view.classList.toggle("active", isActive);
+    });
 
-  closeSidebar();
+if (pageTitle) {
+        pageTitle.textContent = pages[page].title;
+    }
+
+if (pageDescription) {
+        pageDescription.textContent = pages[page].description;
+    }
+
+    refreshPageModule(page);
+
+closeSidebar();
 }
 
-
 /* --------------------------------------------
-   6. HASH NAVIGATION
+10. GET PAGE FROM URL HASH
 -------------------------------------------- */
 
 function getPageFromHash() {
-  const page = window.location.hash
-    .replace("#", "")
-    .trim();
+    const page = window.location.hash
+        .replace("#", "")
+        .trim();
 
-  return pages[page] ? page : "dashboard";
+return pages[page] ? page : "dashboard";
 }
-
-
-function handleNavigationClick(event) {
-  const link = event.target.closest("[data-navigation]");
-
-  if (!link) return;
-
-  event.preventDefault();
-
-  const page = link.dataset.navigation;
-
-  if (page && pages[page]) {
-    window.location.hash = page;
-
-    navigateToPage(page);
-  }
-}
-
-
-function handleHashChange() {
-  navigateToPage(getPageFromHash());
-}
-
 
 /* --------------------------------------------
-   7. KEYBOARD AND VIEWPORT HANDLERS
+11. NAVIGATION CLICK
+-------------------------------------------- */
+
+function handleNavigationClick(event) {
+    const link = event.target.closest("[data-navigation]");
+
+    if (!link) return;
+
+    event.preventDefault();
+
+    const page = link.dataset.navigation;
+
+if (page && pages[page]) {
+        window.location.hash = page;
+
+navigateToPage(page);
+    }
+}
+
+/* --------------------------------------------
+12. HASH CHANGE
+-------------------------------------------- */
+
+function handleHashChange() {
+    navigateToPage(getPageFromHash());
+}
+
+/* --------------------------------------------
+13. KEYBOARD HANDLING
 -------------------------------------------- */
 
 function handleKeyboard(event) {
-  if (event.key === "Escape") {
-    closeSidebar();
-  }
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
 }
-
-
-function handleViewportChange() {
-  closeSidebar();
-
-  if (!mobileQuery.matches) {
-    sidebar?.classList.remove("is-open");
-
-    sidebarBackdrop?.classList.remove("is-visible");
-
-    document.body.classList.remove("sidebar-open");
-  }
-}
-
 
 /* --------------------------------------------
-   8. VERIFY REQUIRED HTML ELEMENTS
+14. VIEWPORT CHANGE
+-------------------------------------------- */
+
+function handleViewportChange() {
+    closeSidebar();
+
+if (!mobileQuery.matches) {
+        sidebar?.classList.remove("is-open");
+
+        sidebarBackdrop?.classList.remove("is-visible");
+
+document.body.classList.remove("sidebar-open");
+    }
+}
+
+/* --------------------------------------------
+15. VERIFY REQUIRED ELEMENTS
 -------------------------------------------- */
 
 function verifyRequiredElements() {
-  const requiredIds = [
-    "app",
-    "sidebar",
-    "sidebar-toggle",
-    "page-title",
-    "page-description",
+    const requiredIds = [
+        "app",
+        "sidebar",
+        "sidebar-toggle",
+        "page-title",
+        "page-description",
+        "products-content",
+        "inventory-content",
+        "orders-content",
+        "activity-content",
+        "modal-container",
+        "notification-container"
+    ];
 
-    // Dashboard
-    "total-products",
-    "total-orders",
-    "total-revenue",
-    "low-stock-products",
-    "dashboard-low-stock-list",
-    "low-stock-empty-state",
-    "dashboard-recent-orders",
-    "recent-orders-empty-state",
-    "dashboard-top-products",
-    "top-products-empty-state",
+const missing = requiredIds.filter((id) => {
+        return !document.getElementById(id);
+    });
 
-    // Other modules
-    "products-content",
-    "inventory-content",
-    "orders-content",
-    "activity-content",
-    "modal-container"
-  ];
+if (missing.length) {
+        console.error(
+            "StockFlow is missing required HTML elements:",
+            missing
+        );
 
-  const missing = requiredIds.filter(
-    (id) => !document.getElementById(id)
-  );
+return false;
+    }
 
-  if (missing.length) {
-    console.error(
-      "StockFlow is missing required HTML elements:",
-      missing
-    );
-
-    return false;
-  }
-
-  return true;
+return true;
 }
 
-
 /* --------------------------------------------
-   9. INITIALIZE NAVIGATION
+16. INITIALIZE NAVIGATION
 -------------------------------------------- */
 
 function initializeNavigation() {
-  createSidebarBackdrop();
+    createSidebarBackdrop();
 
-  sidebarToggle?.addEventListener(
-    "click",
-    toggleSidebar
-  );
-
-  document.addEventListener(
-    "click",
-    handleNavigationClick
-  );
-
-  document.addEventListener(
-    "keydown",
-    handleKeyboard
-  );
-
-  window.addEventListener(
-    "hashchange",
-    handleHashChange
-  );
-
-  if (typeof mobileQuery.addEventListener === "function") {
-    mobileQuery.addEventListener(
-      "change",
-      handleViewportChange
+sidebarToggle?.addEventListener(
+        "click",
+        toggleSidebar
     );
-  } else {
-    mobileQuery.addListener(handleViewportChange);
-  }
 
-  navigateToPage(getPageFromHash());
+document.addEventListener(
+        "click",
+        handleNavigationClick
+    );
+
+document.addEventListener(
+        "keydown",
+        handleKeyboard
+    );
+
+window.addEventListener(
+        "hashchange",
+        handleHashChange
+    );
+
+if (typeof mobileQuery.addEventListener === "function") {
+        mobileQuery.addEventListener(
+            "change",
+            handleViewportChange
+        );
+    } else {
+        mobileQuery.addListener(handleViewportChange);
+    }
+
+navigateToPage(getPageFromHash());
 }
 
-
 /* --------------------------------------------
-   10. INITIALIZE APPLICATION
+17. INITIALIZE APPLICATION
 -------------------------------------------- */
 
 function initializeApplication() {
-  if (!verifyRequiredElements()) return;
+    if (!verifyRequiredElements()) {
+        return;
+    }
 
-  try {
-    initializeStorage();
+try {
+        initializeStorage();
 
-    // STEP 12: Dashboard
-    initializeDashboardModule();
+// Shared UI feedback must be ready before
+        // feature modules create forms and modals.
+        initializeFeedbackModule();
 
-    // Existing modules
-    initializeProductsModule();
-    initializeInventoryModule();
-    initializeOrdersModule();
-    initializeActivityModule();
+        initializeDashboardModule();
 
-    initializeNavigation();
+        initializeProductsModule();
 
-    console.info(
-      "StockFlow application initialized successfully."
-    );
+        initializeInventoryModule();
 
-  } catch (error) {
-    console.error(
-      "StockFlow initialization failed:",
-      error
-    );
-  }
+        initializeOrdersModule();
+
+        initializeActivityModule();
+
+        initializeNavigation();
+
+console.info(
+            "StockFlow application initialized successfully."
+        );
+
+} catch (error) {
+        console.error(
+            "StockFlow initialization failed:",
+            error
+        );
+
+const notificationContainer = document.getElementById(
+            "notification-container"
+        );
+
+if (notificationContainer) {
+            notificationContainer.textContent =
+                "StockFlow could not start. Please refresh the page.";
+        }
+    }
 }
 
-
 /* --------------------------------------------
-   11. APPLICATION START
+18. START APPLICATION
 -------------------------------------------- */
 
 initializeApplication();
