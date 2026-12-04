@@ -14,24 +14,38 @@
 
     <title>StockFlow | Inventory Management</title>
 
+    <!-- Apply saved theme before rendering the page -->
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem("stockflow_theme") === "dark"
+                    ? "dark"
+                    : "light";
+        } catch (error) {
+            document.documentElement.dataset.theme = "light";
+        }
+    </script>
+
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="./assets/css/style.css">
 
+    <!-- Responsive layout -->
     <link rel="stylesheet" href="./assets/css/responsive.css">
 
+    <!-- Feature stylesheets -->
     <link rel="stylesheet" href="./assets/css/products.css">
-
     <link rel="stylesheet" href="./assets/css/inventory.css">
-
     <link rel="stylesheet" href="./assets/css/orders.css">
-
     <link rel="stylesheet" href="./assets/css/activity.css">
-
     <link rel="stylesheet" href="./assets/css/dashboard.css">
-
     <link rel="stylesheet" href="./assets/css/feedback.css">
-
     <link rel="stylesheet" href="./assets/css/alerts.css">
+
+    <!-- CSV import and export styles -->
+    <link rel="stylesheet" href="./assets/css/data-tools.css">
+
+    <!-- Dark mode styles -->
+    <link rel="stylesheet" href="./assets/css/theme.css">
 
     <!-- Application entry point -->
     <script type="module" src="./assets/js/app.js"></script>
@@ -46,13 +60,20 @@
         <aside class="sidebar" id="sidebar">
 
             <div class="sidebar-brand">
-                <a href="#dashboard" class="brand-link" aria-label="StockFlow home">
+                <a
+                    href="#dashboard"
+                    class="brand-link"
+                    aria-label="StockFlow home"
+                >
                     <span class="brand-logo" aria-hidden="true">S</span>
                     <span class="brand-name">StockFlow</span>
                 </a>
             </div>
 
-            <nav class="sidebar-navigation" aria-label="Main navigation">
+            <nav
+                class="sidebar-navigation"
+                aria-label="Main navigation"
+            >
 
                 <p class="navigation-heading">MAIN MENU</p>
 
@@ -134,6 +155,7 @@
             <header class="topbar">
 
                 <div class="topbar-left">
+
                     <button
                         type="button"
                         class="sidebar-toggle"
@@ -147,16 +169,21 @@
 
                     <div class="page-heading">
                         <h1 id="page-title">Dashboard</h1>
+
                         <p id="page-description">
                             Overview of your inventory and business performance.
                         </p>
                     </div>
+
                 </div>
 
                 <div class="topbar-right">
 
                     <div class="global-search">
-                        <label class="visually-hidden" for="global-search-input">
+                        <label
+                            class="visually-hidden"
+                            for="global-search-input"
+                        >
                             Search StockFlow
                         </label>
 
@@ -169,6 +196,7 @@
                         >
                     </div>
 
+                    <!-- Stock alerts button -->
                     <button
                         type="button"
                         class="notification-button"
@@ -178,13 +206,18 @@
                         <span aria-hidden="true">♢</span>
                     </button>
 
+                    <!-- Theme module inserts its toggle before this element -->
                     <div class="user-profile" id="user-profile">
-                        <div class="user-avatar" aria-hidden="true">A</div>
+
+                        <div class="user-avatar" aria-hidden="true">
+                            A
+                        </div>
 
                         <div class="user-information">
                             <span class="user-name">Admin</span>
                             <span class="user-role">Administrator</span>
                         </div>
+
                     </div>
 
                 </div>
@@ -227,6 +260,7 @@
                     >
 
                         <article class="stat-card">
+
                             <div class="stat-card-header">
                                 <h3>Total Products</h3>
                                 <span aria-hidden="true">□</span>
@@ -243,10 +277,12 @@
                             <p class="stat-description">
                                 Products in your catalog
                             </p>
+
                         </article>
 
 
                         <article class="stat-card">
+
                             <div class="stat-card-header">
                                 <h3>Total Orders</h3>
                                 <span aria-hidden="true">▣</span>
@@ -263,10 +299,12 @@
                             <p class="stat-description">
                                 Orders recorded
                             </p>
+
                         </article>
 
 
                         <article class="stat-card">
+
                             <div class="stat-card-header">
                                 <h3>Total Revenue</h3>
                                 <span aria-hidden="true">$</span>
@@ -283,10 +321,12 @@
                             <p class="stat-description">
                                 Revenue from completed orders
                             </p>
+
                         </article>
 
 
                         <article class="stat-card">
+
                             <div class="stat-card-header">
                                 <h3>Low-stock Products</h3>
                                 <span aria-hidden="true">!</span>
@@ -303,6 +343,7 @@
                             <p class="stat-description">
                                 Products requiring attention
                             </p>
+
                         </article>
 
                     </section>
@@ -318,6 +359,7 @@
                         >
 
                             <div class="panel-header">
+
                                 <div>
                                     <h2 id="low-stock-title">
                                         Low-stock Products
@@ -331,10 +373,13 @@
                                 <a href="#inventory" class="panel-link">
                                     View inventory
                                 </a>
+
                             </div>
 
                             <div class="table-container">
+
                                 <table class="data-table">
+
                                     <thead>
                                         <tr>
                                             <th scope="col">Product</th>
@@ -347,7 +392,9 @@
                                     <tbody id="dashboard-low-stock-list">
                                         <!-- Dynamic low-stock rows will be rendered here. -->
                                     </tbody>
+
                                 </table>
+
                             </div>
 
                             <p
@@ -367,6 +414,7 @@
                         >
 
                             <div class="panel-header">
+
                                 <div>
                                     <h2 id="recent-orders-title">
                                         Recent Orders
@@ -380,10 +428,13 @@
                                 <a href="#orders" class="panel-link">
                                     View all orders
                                 </a>
+
                             </div>
 
                             <div class="table-container">
+
                                 <table class="data-table">
+
                                     <thead>
                                         <tr>
                                             <th scope="col">Order ID</th>
@@ -397,7 +448,9 @@
                                     <tbody id="dashboard-recent-orders">
                                         <!-- Dynamic recent orders will be rendered here. -->
                                     </tbody>
+
                                 </table>
+
                             </div>
 
                             <p
@@ -417,6 +470,7 @@
                         >
 
                             <div class="panel-header">
+
                                 <div>
                                     <h2 id="top-products-title">
                                         Top-selling Products
@@ -426,6 +480,7 @@
                                         Products ranked by units sold.
                                     </p>
                                 </div>
+
                             </div>
 
                             <div
@@ -461,6 +516,7 @@
                 >
 
                     <div class="section-header">
+
                         <div>
                             <h2 id="products-section-title">
                                 Product Management
@@ -472,6 +528,7 @@
                         </div>
 
                         <div class="section-actions">
+
                             <button
                                 type="button"
                                 id="add-product-button"
@@ -479,11 +536,13 @@
                             >
                                 Add Product
                             </button>
+
                         </div>
+
                     </div>
 
                     <div class="content-panel" id="products-content">
-                        <!-- Product search, filters, sorting, and table will be added in STEP 08. -->
+                        <!-- Product search, filters, sorting, and table are rendered here. -->
                     </div>
 
                 </section>
@@ -501,6 +560,7 @@
                 >
 
                     <div class="section-header">
+
                         <div>
                             <h2 id="inventory-section-title">
                                 Inventory Management
@@ -510,10 +570,11 @@
                                 Monitor stock levels and manage inventory movements.
                             </p>
                         </div>
+
                     </div>
 
                     <div class="content-panel" id="inventory-content">
-                        <!-- Inventory table, stock adjustments, and history will be added in STEP 09. -->
+                        <!-- Inventory table, stock adjustments, and history are rendered here. -->
                     </div>
 
                 </section>
@@ -531,6 +592,7 @@
                 >
 
                     <div class="section-header">
+
                         <div>
                             <h2 id="orders-section-title">
                                 Order Management
@@ -542,6 +604,7 @@
                         </div>
 
                         <div class="section-actions">
+
                             <button
                                 type="button"
                                 id="create-order-button"
@@ -549,11 +612,13 @@
                             >
                                 Create Order
                             </button>
+
                         </div>
+
                     </div>
 
                     <div class="content-panel" id="orders-content">
-                        <!-- Order search, filters, and order table will be added in STEP 10. -->
+                        <!-- Order search, filters, and order table are rendered here. -->
                     </div>
 
                 </section>
@@ -561,32 +626,34 @@
 
                 <!-- =================================
                      ACTIVITY LOG VIEW
-                     ================================== -->
-            <section
-              class="page-view activity-view"
-              id="activity-view"
-              data-view="activity"
-              aria-labelledby="activity-section-title"
-              hidden
-               >
+                ================================== -->
+                <section
+                    class="page-view activity-view"
+                    id="activity-view"
+                    data-view="activity"
+                    aria-labelledby="activity-section-title"
+                    hidden
+                >
 
-    <div class="section-header">
-        <div>
-            <h2 id="activity-section-title">
-                Activity Log
-            </h2>
+                    <div class="section-header">
 
-            <p>
-                Track important actions and changes in StockFlow.
-            </p>
-        </div>
-    </div>
+                        <div>
+                            <h2 id="activity-section-title">
+                                Activity Log
+                            </h2>
 
-    <div class="content-panel" id="activity-content">
-        <!-- Activity history will be rendered here. -->
-    </div>
+                            <p>
+                                Track important actions and changes in StockFlow.
+                            </p>
+                        </div>
 
-</section>
+                    </div>
+
+                    <div class="content-panel" id="activity-content">
+                        <!-- Activity history will be rendered here. -->
+                    </div>
+
+                </section>
 
             </main>
 
@@ -601,7 +668,7 @@
             class="modal-container"
             aria-live="polite"
         >
-            <!-- Future dialogs and forms will be inserted here. -->
+            <!-- Dialogs and forms will be inserted here. -->
         </div>
 
 
@@ -619,5 +686,23 @@
         </div>
 
     </div>
+
+
+    <!-- =========================================
+         ADDITIONAL APPLICATION MODULES
+    ========================================== -->
+
+    <!-- CSV product import and business report export -->
+    <script
+        type="module"
+        src="./assets/js/modules/data-tools.js"
+    ></script>
+
+    <!-- Dark mode and theme persistence -->
+    <script
+        type="module"
+        src="./assets/js/modules/theme.js"
+    ></script>
+
 </body>
 </html>

@@ -1,0 +1,64 @@
+
+/* ============================================
+   STOCKFLOW - DATA IMPORT / EXPORT CONTROLS
+============================================ */
+
+.data-tools-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.data-tools-controls button {
+    min-height: 38px;
+    white-space: nowrap;
+}
+
+.data-tools-controls button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.data-tools-hint {
+    flex-basis: 100%;
+    margin-top: 2px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* --------------------------------------------
+   RESPONSIVE CSV CONTROLS
+-------------------------------------------- */
+
+@media (max-width: 900px) {
+    .data-tools-controls {
+        width: 100%;
+    }
+
+    #products-view .section-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .data-tools-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .data-tools-controls button {
+        width: 100%;
+        padding: 9px 8px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .data-tools-controls {
+        grid-template-columns: 1fr;
+    }
+}

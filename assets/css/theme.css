@@ -1,0 +1,281 @@
+
+/* ============================================
+   STOCKFLOW - DARK THEME
+============================================ */
+
+
+/* --------------------------------------------
+   1. DARK THEME DESIGN TOKENS
+-------------------------------------------- */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #818cf8;
+    --color-primary-dark: #6366f1;
+    --color-primary-soft: #25294c;
+
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-danger-dark: #ef4444;
+    --color-info: #38bdf8;
+
+    --color-background: #0b1220;
+    --color-surface: #111c2e;
+    --color-surface-hover: #1a2940;
+
+    --color-text: #e5edf8;
+    --color-text-secondary: #c0ccdc;
+    --color-text-muted: #94a3b8;
+
+    --color-border: #26364c;
+    --color-border-strong: #3a4b62;
+
+    --color-sidebar: #080e19;
+    --color-sidebar-text: #d3deed;
+    --color-sidebar-muted: #91a0b5;
+    --color-sidebar-hover: #172338;
+    --color-sidebar-active: #312e81;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 20%);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 28%);
+    --shadow-lg: 0 20px 50px rgb(0 0 0 / 40%);
+}
+
+
+/* --------------------------------------------
+   2. PAGE BACKGROUND
+-------------------------------------------- */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+html[data-theme="dark"] .main-content {
+    background-color: var(--color-background);
+}
+
+
+/* --------------------------------------------
+   3. TOPBAR AND SURFACES
+-------------------------------------------- */
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .content-panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .stock-alert-panel,
+html[data-theme="dark"] .stock-alert-header,
+html[data-theme="dark"] .stock-alert-footer {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+
+/* --------------------------------------------
+   4. SIDEBAR
+-------------------------------------------- */
+
+html[data-theme="dark"] .sidebar {
+    color: var(--color-sidebar-text);
+    background-color: var(--color-sidebar);
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .sidebar-navigation a,
+html[data-theme="dark"] .sidebar-navigation button {
+    color: var(--color-sidebar-text);
+}
+
+html[data-theme="dark"] .sidebar-navigation a:hover,
+html[data-theme="dark"] .sidebar-navigation button:hover {
+    background-color: var(--color-sidebar-hover);
+}
+
+html[data-theme="dark"] .sidebar-navigation a.active,
+html[data-theme="dark"] .sidebar-navigation a[aria-current="page"] {
+    background-color: var(--color-sidebar-active);
+}
+
+
+/* --------------------------------------------
+   5. HEADINGS AND TEXT
+-------------------------------------------- */
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .page-heading h1,
+html[data-theme="dark"] .section-header h2 {
+    color: var(--color-text);
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] label {
+    color: var(--color-text-secondary);
+}
+
+
+/* --------------------------------------------
+   6. TABLES
+-------------------------------------------- */
+
+html[data-theme="dark"] table {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+html[data-theme="dark"] th {
+    color: var(--color-text-secondary);
+    background-color: #172338;
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] td {
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] tbody tr:hover {
+    background-color: var(--color-surface-hover);
+}
+
+
+/* --------------------------------------------
+   7. INPUTS AND SELECTS
+-------------------------------------------- */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .form-textarea {
+    color: var(--color-text);
+    background-color: #0d1727;
+    border-color: var(--color-border-strong);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #8292a8;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    border-color: var(--color-primary);
+}
+
+
+/* --------------------------------------------
+   8. BUTTONS
+-------------------------------------------- */
+
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .btn-secondary {
+    color: var(--color-text);
+    background-color: #1a2940;
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .secondary-button:hover,
+html[data-theme="dark"] .btn-secondary:hover {
+    background-color: #243650;
+}
+
+
+/* --------------------------------------------
+   9. MODALS
+-------------------------------------------- */
+
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .product-modal,
+html[data-theme="dark"] .modal-content {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer {
+    border-color: var(--color-border);
+}
+
+
+/* --------------------------------------------
+   10. NOTIFICATIONS
+-------------------------------------------- */
+
+html[data-theme="dark"] .notification {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+
+/* --------------------------------------------
+   11. STOCK ALERTS
+-------------------------------------------- */
+
+html[data-theme="dark"] .stock-alert-item {
+    border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .stock-alert-item:hover {
+    background-color: var(--color-surface-hover);
+}
+
+html[data-theme="dark"] .stock-alert-item h4,
+html[data-theme="dark"] .stock-alert-item p {
+    color: var(--color-text);
+}
+
+
+/* --------------------------------------------
+   12. EMPTY STATES AND DIVIDERS
+-------------------------------------------- */
+
+html[data-theme="dark"] .empty-state,
+html[data-theme="dark"] .empty-state p {
+    color: var(--color-text-muted);
+}
+
+html[data-theme="dark"] hr {
+    border-color: var(--color-border);
+}
+
+
+/* --------------------------------------------
+   13. THEME TOGGLE BUTTON
+-------------------------------------------- */
+
+.theme-toggle-button {
+    min-height: 38px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+html[data-theme="dark"] .theme-toggle-button {
+    color: #f8fafc;
+    background-color: #1a2940;
+    border-color: var(--color-border);
+}
+
+
+/* --------------------------------------------
+   14. RESPONSIVE THEME BUTTON
+-------------------------------------------- */
+
+@media (max-width: 600px) {
+    .theme-toggle-button {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+}
