@@ -70,7 +70,8 @@
     padding: 16px 20px;
     background: var(--color-surface, #ffffff);
     border: 1px solid var(--color-border, #e5e7eb);
-    border-radius: var(--radius-md, 10px);
+    border-radius: var(--radius-lg, 14px);
+    box-shadow: var(--shadow-card);
 }
 
 .products-summary > div {
@@ -80,13 +81,18 @@
 }
 
 .products-summary-label {
-    color: var(--color-text-muted, #6b7280);
-    font-size: 12px;
+    color: var(--color-text-muted, #8b968e);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .products-summary-value {
-    color: var(--color-text, #111827);
-    font-size: 21px;
+    color: var(--color-text, #24302b);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
 }
 
 
@@ -119,10 +125,10 @@
 .products-table th {
     background: var(--color-background, #f9fafb);
     color: var(--color-text-muted, #6b7280);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
 }
 
 .products-table td {
@@ -134,8 +140,12 @@
     border-bottom: none;
 }
 
+.products-table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
 .products-table tbody tr:hover {
-    background: var(--color-background, #f9fafb);
+    background: var(--color-surface-hover);
 }
 
 .product-name-cell {
@@ -160,11 +170,13 @@
 
 .product-category {
     display: inline-flex;
-    padding: 5px 9px;
-    border-radius: 6px;
-    background: var(--color-primary-soft, #eef2ff);
-    color: var(--color-primary, #4f46e5);
+    padding: 5px 10px;
+    border-radius: var(--radius-full, 999px);
+    background: var(--color-primary-soft, #e3f1ea);
+    color: var(--color-primary-dark, #1a4f3e);
+    border: 1px solid rgb(34 98 77 / 16%);
     font-size: 12px;
+    font-weight: 500;
 }
 
 .product-actions {
@@ -174,8 +186,8 @@
 }
 
 .product-actions .btn {
-    min-height: 30px;
-    padding: 5px 10px;
+    min-height: 32px;
+    padding: 0 12px;
     font-size: 12px;
 }
 
@@ -200,10 +212,11 @@
     place-items: center;
     width: 56px;
     height: 56px;
-    border-radius: 16px;
-    background: var(--color-primary-soft, #eef2ff);
-    color: var(--color-primary, #4f46e5);
+    border-radius: 18px;
+    background: var(--tint-mint, #eaf4ee);
+    color: var(--tint-mint-text, #2f6b52);
     font-size: 28px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%);
 }
 
 .products-empty-state h3 {
@@ -232,7 +245,9 @@
     justify-content: center;
     overflow-y: auto;
     padding: 24px;
-    background: rgba(15, 23, 42, 0.58);
+    background: rgba(40, 35, 26, 0.45);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
 }
 
 .product-modal {
@@ -245,6 +260,7 @@
     border: 1px solid var(--color-border, #e5e7eb);
     border-radius: var(--radius-lg, 14px);
     box-shadow: var(--shadow-lg, 0 20px 50px rgba(0, 0, 0, 0.2));
+    animation: modal-in var(--transition, 200ms ease) both;
 }
 
 .product-modal-header {
@@ -273,16 +289,22 @@
     width: 34px;
     height: 34px;
     flex-shrink: 0;
-    border: none;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 9px;
     background: var(--color-background, #f3f4f6);
     color: var(--color-text, #111827);
     font-size: 23px;
+    line-height: 1;
     cursor: pointer;
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition);
 }
 
 .product-modal-close:hover {
     background: var(--color-border, #e5e7eb);
+    border-color: var(--color-border-strong);
 }
 
 
@@ -331,10 +353,10 @@
 .product-form-errors {
     margin-bottom: 18px;
     padding: 13px 16px;
-    border: 1px solid #fecaca;
+    border: 1px solid rgb(156 85 85 / 28%);
     border-radius: 8px;
-    background: #fef2f2;
-    color: #991b1b;
+    background: var(--color-danger-soft, #f6e7e7);
+    color: var(--color-danger-dark, #824444);
     font-size: 13px;
 }
 
@@ -380,10 +402,6 @@
 
     .products-toolbar-left {
         width: 100%;
-    }
-
-    .products-toolbar > #add-product-button {
-        align-self: flex-start;
     }
 }
 

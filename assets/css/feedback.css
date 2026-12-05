@@ -30,8 +30,8 @@
     width: 15px;
     height: 15px;
     border-width: 2px;
-    border-color: rgb(255 255 255 / 35%);
-    border-top-color: #ffffff;
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+    border-top-color: currentColor;
 }
 
 @keyframes feedback-spin {
@@ -86,8 +86,8 @@
 }
 
 .feedback-empty-icon {
-    color: var(--color-primary);
-    background-color: var(--color-primary-soft);
+    color: var(--tint-mint-text);
+    background-color: var(--tint-mint);
 }
 
 .feedback-error-icon {
@@ -109,9 +109,10 @@
 
 .form-input[aria-invalid="true"],
 .form-select[aria-invalid="true"],
-.form-textarea[aria-invalid="true"] {
+.form-textarea[aria-invalid="true"],
+.form-control[aria-invalid="true"] {
     border-color: var(--color-danger);
-    box-shadow: 0 0 0 2px var(--color-danger-soft);
+    box-shadow: var(--ring-danger);
 }
 
 /* --------------------------------------------

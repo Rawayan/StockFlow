@@ -105,7 +105,7 @@
         position: fixed;
         inset: 0;
         z-index: 300;
-        background-color: rgb(15 23 42 / 45%);
+        background-color: rgb(40 35 26 / 45%);
         opacity: 0;
         visibility: hidden;
         transition:
@@ -401,7 +401,8 @@
 
     .form-input,
     .form-select,
-    .form-textarea {
+    .form-textarea,
+    .form-control {
         max-width: 100%;
     }
 }

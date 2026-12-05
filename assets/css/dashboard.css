@@ -59,8 +59,9 @@
     width: 30px;
     height: 30px;
     place-items: center;
-    color: var(--color-primary);
-    background: var(--color-primary-soft);
+    color: var(--tint-mint-text);
+    background: var(--tint-mint);
+    border: 1px solid transparent;
     border-radius: 50%;
     font-size: 12px;
     font-weight: 700;
@@ -104,14 +105,15 @@
     width: 100%;
     height: 9px;
     overflow: hidden;
-    background: var(--color-background);
+    background: var(--color-background-accent);
     border-radius: var(--radius-full);
+    box-shadow: inset 0 1px 2px rgb(60 52 36 / 7%);
 }
 
 .top-product-bar {
     display: block;
     height: 100%;
-    background: var(--color-primary);
+    background-color: var(--color-primary);
     border-radius: inherit;
     transition: width 250ms ease;
 }

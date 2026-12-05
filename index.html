@@ -14,6 +14,14 @@
 
     <title>StockFlow | Inventory Management</title>
 
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
     <!-- Apply saved theme before rendering the page -->
     <script>
         try {
@@ -83,7 +91,14 @@
                             data-navigation="dashboard"
                             aria-current="page"
                         >
-                            <span class="navigation-icon" aria-hidden="true">▦</span>
+                            <span class="navigation-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1.6"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1.6"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1.6"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1.6"/>
+                                </svg>
+                            </span>
                             <span>Dashboard</span>
                         </a>
                     </li>
@@ -94,7 +109,13 @@
                             class="navigation-link"
                             data-navigation="products"
                         >
-                            <span class="navigation-icon" aria-hidden="true">□</span>
+                            <span class="navigation-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+                                    <path d="M3.3 8.3L12 13l8.7-4.7"/>
+                                    <path d="M12 13v8"/>
+                                </svg>
+                            </span>
                             <span>Products</span>
                         </a>
                     </li>
@@ -105,7 +126,13 @@
                             class="navigation-link"
                             data-navigation="inventory"
                         >
-                            <span class="navigation-icon" aria-hidden="true">▤</span>
+                            <span class="navigation-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l9 5-9 5-9-5 9-5z"/>
+                                    <path d="M3 12l9 5 9-5"/>
+                                    <path d="M3 16l9 5 9-5"/>
+                                </svg>
+                            </span>
                             <span>Inventory</span>
                         </a>
                     </li>
@@ -116,7 +143,14 @@
                             class="navigation-link"
                             data-navigation="orders"
                         >
-                            <span class="navigation-icon" aria-hidden="true">▣</span>
+                            <span class="navigation-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-3-2V4a1 1 0 0 1 1-1z"/>
+                                    <path d="M8 8h8"/>
+                                    <path d="M8 12h8"/>
+                                    <path d="M8 16h5"/>
+                                </svg>
+                            </span>
                             <span>Orders</span>
                         </a>
                     </li>
@@ -127,7 +161,12 @@
                             class="navigation-link"
                             data-navigation="activity"
                         >
-                            <span class="navigation-icon" aria-hidden="true">◷</span>
+                            <span class="navigation-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+                            </span>
                             <span>Activity Log</span>
                         </a>
                     </li>
@@ -159,7 +198,9 @@
                         aria-controls="sidebar"
                         aria-expanded="false"
                     >
-                        <span aria-hidden="true">☰</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
                     </button>
 
                     <div class="page-heading">
@@ -182,6 +223,13 @@
                             Search StockFlow
                         </label>
 
+                        <span class="global-search-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="M21 21l-4.3-4.3"/>
+                            </svg>
+                        </span>
+
                         <input
                             type="search"
                             id="global-search-input"
@@ -198,7 +246,10 @@
                         id="notification-button"
                         aria-label="View notifications"
                     >
-                        <span aria-hidden="true">♢</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+                        </svg>
                     </button>
 
                     <!-- Theme module inserts its toggle before this element -->
@@ -253,7 +304,13 @@
                         <article class="stat-card">
                             <div class="stat-card-header">
                                 <h3>Total Products</h3>
-                                <span aria-hidden="true">□</span>
+                                <span aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+                                        <path d="M3.3 8.3L12 13l8.7-4.7"/>
+                                        <path d="M12 13v8"/>
+                                    </svg>
+                                </span>
                             </div>
 
                             <p
@@ -273,7 +330,14 @@
                         <article class="stat-card">
                             <div class="stat-card-header">
                                 <h3>Total Orders</h3>
-                                <span aria-hidden="true">▣</span>
+                                <span aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-3-2V4a1 1 0 0 1 1-1z"/>
+                                        <path d="M8 8h8"/>
+                                        <path d="M8 12h8"/>
+                                        <path d="M8 16h5"/>
+                                    </svg>
+                                </span>
                             </div>
 
                             <p
@@ -293,7 +357,12 @@
                         <article class="stat-card">
                             <div class="stat-card-header">
                                 <h3>Total Revenue</h3>
-                                <span aria-hidden="true">$</span>
+                                <span aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2v20"/>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                </span>
                             </div>
 
                             <p
@@ -313,7 +382,13 @@
                         <article class="stat-card">
                             <div class="stat-card-header">
                                 <h3>Low-stock Products</h3>
-                                <span aria-hidden="true">!</span>
+                                <span aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+                                        <path d="M12 9v4"/>
+                                        <path d="M12 17h.01"/>
+                                    </svg>
+                                </span>
                             </div>
 
                             <p

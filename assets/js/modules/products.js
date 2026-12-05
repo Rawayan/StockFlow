@@ -221,16 +221,6 @@ function renderProductsPage() {
 
                 </div>
 
-
-                <button
-                    type="button"
-                    id="products-toolbar-add-product-button"
-                    class="btn btn-primary"
-                >
-                    <span aria-hidden="true">+</span>
-                    Add Product
-                </button>
-
             </div>
 
 
@@ -1018,10 +1008,7 @@ function initializeProductEvents() {
         }
 
 
-        if (
-            event.target.closest("#products-toolbar-add-product-button") ||
-            event.target.closest("#empty-add-product-button")
-        ) {
+        if (event.target.closest("#empty-add-product-button")) {
             openProductModal();
             return;
         }
